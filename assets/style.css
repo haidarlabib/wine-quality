@@ -205,13 +205,6 @@ html, body, [class*="css"], .stApp {
 /* ==========================================================================
    KPI / METRIC CARDS
    ========================================================================== */
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
 .kpi-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -291,6 +284,88 @@ html, body, [class*="css"], .stApp {
 }
 
 /* ==========================================================================
+   PRODUCT CARD & DISCLAIMER
+   ========================================================================== */
+.product-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.product-card-featured {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F5 100%);
+    border: 1.5px solid var(--wine-accent);
+    box-shadow: 0 4px 16px rgba(201, 164, 92, 0.18);
+}
+
+.product-card-title {
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    color: var(--wine-primary) !important;
+    margin: 0 0 8px 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.product-badge-dummy {
+    display: inline-block;
+    background: #F0EAE3;
+    color: #5B1A2B;
+    border: 1px solid #D6C7BC;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.product-badge-cat {
+    display: inline-block;
+    background: rgba(201, 164, 92, 0.18);
+    color: #8C6D23;
+    border: 1px solid rgba(201, 164, 92, 0.45);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.product-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.product-disclaimer {
+    background: #FAF6F0;
+    border-left: 3px solid var(--wine-accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: #6B6670;
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
    BUTTONS & FORM INPUTS
    ========================================================================== */
 .stButton > button {
@@ -312,7 +387,7 @@ html, body, [class*="css"], .stApp {
     border-color: #E2C275 !important;
 }
 
-.stNumberInput label, .stSelectbox label, .stSlider label, .stMultiselect label {
+.stNumberInput label, .stSelectbox label, .stSlider label, .stMultiselect label, .stTextInput label {
     font-weight: 600 !important;
     font-size: 0.88rem !important;
     color: var(--text-primary) !important;
@@ -374,17 +449,26 @@ html, body, [class*="css"], .stApp {
     margin: 20px 0;
 }
 
+.result-product-name {
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    color: #FFF9C4 !important;
+    margin: 0 0 6px 0 !important;
+    letter-spacing: 0.04em;
+}
+
 .result-badge {
     display: inline-block;
-    padding: 5px 16px;
+    padding: 4px 14px;
     border-radius: 20px;
-    font-size: 0.80rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     background: rgba(255, 255, 255, 0.22);
     border: 1px solid rgba(255, 255, 255, 0.45);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .result-title {
@@ -400,12 +484,18 @@ html, body, [class*="css"], .stApp {
     font-size: 1.35rem;
     font-weight: 700;
     color: #FFF9C4;
-    margin: 10px 0;
+    margin: 10px 0 6px 0;
+}
+
+.result-meta-details {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 12px;
 }
 
 .result-desc {
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.94);
     line-height: 1.6;
     max-width: 650px;
     margin: 0 auto;
@@ -516,6 +606,9 @@ html, body, [class*="css"], .stApp {
     }
     .result-title {
         font-size: 1.6rem !important;
+    }
+    .result-product-name {
+        font-size: 1.3rem !important;
     }
     .result-confidence {
         font-size: 1.15rem;

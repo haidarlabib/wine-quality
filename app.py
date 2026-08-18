@@ -5,6 +5,7 @@ import numpy as np
 
 # Import utility modules
 from utils.data_loader import load_raw_dataset, load_clean_dataset, validate_dataframe
+from utils.product_data import DUMMY_WINE_PRODUCTS
 from utils.model_utils import (
     load_model_pipeline,
     load_model_metadata,
@@ -195,44 +196,98 @@ if menu == "▣ Overview":
 
 
 # =============================================================
-# PAGE 2: PREDICT QUALITY
+# PAGE 2: PREDICT QUALITY (ENHANCED: DUMMY PRODUCTS + MANUAL)
 # =============================================================
 elif menu == "✦ Predict Quality":
     st.markdown("""
     <div class="section-header">
         <h2 class="section-title">✦ Wine Quality Predictor</h2>
-        <p class="section-desc">Masukkan 11 karakteristik fisikokimia wine untuk mendapatkan estimasi probabilitas dan kelas kualitas.</p>
+        <p class="section-desc">Pilih produk wine contoh atau masukkan parameter fisikokimia secara manual untuk mendapatkan estimasi probabilitas dan kelas kualitas.</p>
     </div>
     """, unsafe_allow_html=True)
     
-    # Presets
-    preset_col1, preset_col2, preset_col3 = st.columns([1, 1, 2])
+    # Mode Selection: Choose Example Wine vs Enter Manually
+    mode_selection = st.radio(
+        "Pilih Cara Memasukkan Data:",
+        ["🍷 Pilih Produk Contoh", "✍️ Input Manual"],
+        horizontal=True,
+        index=0
+    )
     
-    if "input_values" not in st.session_state:
-        st.session_state.input_values = {f: feature_stats[f]["median"] for f in feature_names}
+    current_product_name = "Arafainat Wine"
+    current_product_status = "Produk Dummy"
+    current_product_category = "Premium"
+    current_product_desc = ""
+    
+    if mode_selection == "🍷 Pilih Produk Contoh":
+        col_sel, col_reset = st.columns([3, 1])
+        with col_sel:
+            selected_product_key = st.selectbox(
+                "Pilih Produk Wine Contoh (Dummy):",
+                options=list(DUMMY_WINE_PRODUCTS.keys()),
+                index=0,
+                help="Pilih produk dummy untuk mengisi parameter fisikokimia secara otomatis."
+            )
+        with col_reset:
+            st.markdown("<div style='padding-top: 28px;'></div>", unsafe_allow_html=True)
+            if st.button("🔄 Reset Form"):
+                st.session_state.pop("prediction_result", None)
+                st.rerun()
+                
+        product_info = DUMMY_WINE_PRODUCTS[selected_product_key]
+        current_product_name = product_info["name"]
+        current_product_status = product_info["status"]
+        current_product_category = product_info["category"]
+        current_product_desc = product_info["description"]
+        param_values = product_info["features"]
         
-    with preset_col1:
-        if st.button("✨ Contoh Wine Good"):
-            st.session_state.input_values = {
-                "fixed acidity": 6.8, "volatile acidity": 0.20, "citric acid": 0.36,
-                "residual sugar": 6.5, "chlorides": 0.035, "free sulfur dioxide": 35.0,
-                "total sulfur dioxide": 125.0, "density": 0.9912, "pH": 3.25,
-                "sulphates": 0.55, "alcohol": 12.5
-            }
-            st.rerun()
-            
-    with preset_col2:
-        if st.button("🔄 Reset ke Median"):
-            st.session_state.input_values = {f: feature_stats[f]["median"] for f in feature_names}
-            st.rerun()
-            
+        # Product Info Card
+        card_extra_class = "product-card-featured" if product_info.get("is_featured") else ""
+        st.markdown(f"""
+        <div class="product-card {card_extra_class}">
+            <div class="product-card-title">🍷 {current_product_name}</div>
+            <div class="product-badges">
+                <span class="product-badge-dummy">{current_product_status}</span>
+                <span class="product-badge-cat">{current_product_category}</span>
+            </div>
+            <p class="product-desc">{current_product_desc}</p>
+            <div class="product-disclaimer">
+                💡 <i>Semua nama produk dan karakteristik pada pilihan Produk Contoh merupakan data dummy yang dibuat untuk keperluan demonstrasi aplikasi.</i>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    else:
+        # Input Manual Mode
+        col_name, col_reset = st.columns([3, 1])
+        with col_name:
+            user_brand_input = st.text_input(
+                "Nama Brand / Nama Wine:",
+                value="Ara Wine",
+                placeholder="Contoh: Arafainat Reserve, Vineyard Blanc, dsb.",
+                help="Masukkan nama brand atau nama wine Anda sendiri. Nama ini hanya digunakan sebagai identitas pada hasil prediksi dan tidak menjadi input model."
+            )
+        with col_reset:
+            st.markdown("<div style='padding-top: 28px;'></div>", unsafe_allow_html=True)
+            if st.button("🔄 Reset Form"):
+                st.session_state.pop("prediction_result", None)
+                st.rerun()
+                
+        current_product_name = user_brand_input.strip() if user_brand_input.strip() else "Custom Wine Sample"
+        current_product_status = "Input Manual"
+        current_product_category = "Custom"
+        current_product_desc = "Parameter fisikokimia yang dimasukkan secara manual oleh pengguna."
+        
+        # Default parameter values from median
+        param_values = {f: feature_stats[f]["median"] for f in feature_names}
+        
     # Form Container
     with st.form("single_prediction_form"):
         st.markdown("""
         <div class="custom-card">
             <h4 style="margin-top: 0; color: #5B1A2B; font-family: 'Cinzel', serif;">Wine Characteristics</h4>
             <p style="font-size: 0.88rem; color: #6B6670; margin-bottom: 16px;">
-                Masukkan parameter fisikokimia wine hasil pengujian laboratorium.
+                Parameter fisikokimia wine yang akan dievaluasi oleh pipeline Logistic Regression.
             </p>
         """, unsafe_allow_html=True)
         
@@ -244,7 +299,7 @@ elif menu == "✦ Predict Quality":
                 "Fixed Acidity (g/dm³ tartaric acid)",
                 min_value=float(feature_stats["fixed acidity"]["min"]),
                 max_value=float(feature_stats["fixed acidity"]["max"]),
-                value=float(st.session_state.input_values.get("fixed acidity", 6.8)),
+                value=float(param_values.get("fixed acidity", 6.8)),
                 step=0.1,
                 help="Asam non-volatil utama (asam tartarat)."
             )
@@ -252,7 +307,7 @@ elif menu == "✦ Predict Quality":
                 "Citric Acid (g/dm³)",
                 min_value=float(feature_stats["citric acid"]["min"]),
                 max_value=float(feature_stats["citric acid"]["max"]),
-                value=float(st.session_state.input_values.get("citric acid", 0.32)),
+                value=float(param_values.get("citric acid", 0.32)),
                 step=0.01,
                 help="Asam sitrat penambah kesegaran aroma wine."
             )
@@ -260,7 +315,7 @@ elif menu == "✦ Predict Quality":
                 "Chlorides (g/dm³ NaCl)",
                 min_value=float(feature_stats["chlorides"]["min"]),
                 max_value=float(feature_stats["chlorides"]["max"]),
-                value=float(st.session_state.input_values.get("chlorides", 0.043)),
+                value=float(param_values.get("chlorides", 0.043)),
                 step=0.001,
                 format="%.3f",
                 help="Kandungan garam klorida dalam wine."
@@ -269,7 +324,7 @@ elif menu == "✦ Predict Quality":
                 "Total Sulfur Dioxide (mg/dm³)",
                 min_value=float(feature_stats["total sulfur dioxide"]["min"]),
                 max_value=float(feature_stats["total sulfur dioxide"]["max"]),
-                value=float(st.session_state.input_values.get("total sulfur dioxide", 134.0)),
+                value=float(param_values.get("total sulfur dioxide", 134.0)),
                 step=1.0,
                 help="Total SO2 (bebas dan terikat)."
             )
@@ -277,7 +332,7 @@ elif menu == "✦ Predict Quality":
                 "pH Level (0 - 14)",
                 min_value=float(feature_stats["pH"]["min"]),
                 max_value=float(feature_stats["pH"]["max"]),
-                value=float(st.session_state.input_values.get("pH", 3.18)),
+                value=float(param_values.get("pH", 3.18)),
                 step=0.01,
                 help="Derajat keasaman larutan wine."
             )
@@ -285,7 +340,7 @@ elif menu == "✦ Predict Quality":
                 "Alcohol (% by volume)",
                 min_value=float(feature_stats["alcohol"]["min"]),
                 max_value=float(feature_stats["alcohol"]["max"]),
-                value=float(st.session_state.input_values.get("alcohol", 10.4)),
+                value=float(param_values.get("alcohol", 10.4)),
                 step=0.1,
                 help="Kadar alkohol dalam satuan persentase volume."
             )
@@ -295,7 +350,7 @@ elif menu == "✦ Predict Quality":
                 "Volatile Acidity (g/dm³ acetic acid)",
                 min_value=float(feature_stats["volatile acidity"]["min"]),
                 max_value=float(feature_stats["volatile acidity"]["max"]),
-                value=float(st.session_state.input_values.get("volatile acidity", 0.26)),
+                value=float(param_values.get("volatile acidity", 0.26)),
                 step=0.01,
                 help="Asam asetat volatil yang dapat menyebabkan aroma cuka."
             )
@@ -303,7 +358,7 @@ elif menu == "✦ Predict Quality":
                 "Residual Sugar (g/dm³)",
                 min_value=float(feature_stats["residual sugar"]["min"]),
                 max_value=float(feature_stats["residual sugar"]["max"]),
-                value=float(st.session_state.input_values.get("residual sugar", 5.2)),
+                value=float(param_values.get("residual sugar", 5.2)),
                 step=0.1,
                 help="Gula alami sisa fermentasi ragi."
             )
@@ -311,7 +366,7 @@ elif menu == "✦ Predict Quality":
                 "Free Sulfur Dioxide (mg/dm³)",
                 min_value=float(feature_stats["free sulfur dioxide"]["min"]),
                 max_value=float(feature_stats["free sulfur dioxide"]["max"]),
-                value=float(st.session_state.input_values.get("free sulfur dioxide", 34.0)),
+                value=float(param_values.get("free sulfur dioxide", 34.0)),
                 step=1.0,
                 help="Bentuk SO2 bebas aktif sebagai antioksidan."
             )
@@ -319,7 +374,7 @@ elif menu == "✦ Predict Quality":
                 "Density (g/cm³)",
                 min_value=float(feature_stats["density"]["min"]),
                 max_value=float(feature_stats["density"]["max"]),
-                value=float(st.session_state.input_values.get("density", 0.9937)),
+                value=float(param_values.get("density", 0.9937)),
                 step=0.0005,
                 format="%.4f",
                 help="Massa jenis wine."
@@ -328,7 +383,7 @@ elif menu == "✦ Predict Quality":
                 "Sulphates (g/dm³ potassium sulphate)",
                 min_value=float(feature_stats["sulphates"]["min"]),
                 max_value=float(feature_stats["sulphates"]["max"]),
-                value=float(st.session_state.input_values.get("sulphates", 0.47)),
+                value=float(param_values.get("sulphates", 0.47)),
                 step=0.01,
                 help="Aditif sulfat pelindung stabilitas mikrobial."
             )
@@ -339,9 +394,27 @@ elif menu == "✦ Predict Quality":
         
     # Result Processing
     if btn_predict:
-        with st.spinner("Analyzing wine physicochemical profile..."):
-            result = predict_single(form_inputs, feature_names)
+        with st.spinner("Analyzing wine physicochemical profile with Logistic Regression..."):
+            # Only the 11 physicochemical features are passed into model
+            raw_prediction = predict_single(form_inputs, feature_names)
             
+        st.session_state.prediction_result = {
+            "result": raw_prediction,
+            "product_name": current_product_name,
+            "product_status": current_product_status,
+            "product_category": current_product_category,
+            "form_inputs": form_inputs
+        }
+
+    # Render Result if available in session state
+    if "prediction_result" in st.session_state:
+        stored_data = st.session_state.prediction_result
+        result = stored_data["result"]
+        prod_name = stored_data["product_name"]
+        prod_status = stored_data["product_status"]
+        prod_cat = stored_data["product_category"]
+        inputs = stored_data["form_inputs"]
+        
         is_good = (result["prediction"] == 1)
         prob_good_pct = result["prob_good"] * 100
         prob_notgood_pct = result["prob_not_good"] * 100
@@ -349,22 +422,28 @@ elif menu == "✦ Predict Quality":
         if is_good:
             st.markdown(f"""
             <div class="result-card-good">
-                <div class="result-badge">PREDICTED QUALITY</div>
-                <h2 class="result-title">GOOD QUALITY WINE</h2>
-                <div class="result-confidence">{prob_good_pct:.1f}% Confidence</div>
+                <div class="result-badge">{prod_status} • {prod_cat}</div>
+                <h3 class="result-product-name">🍷 {prod_name.upper()}</h3>
+                <div style="font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 4px;">QUALITY ASSESSMENT</div>
+                <h2 class="result-title">GOOD QUALITY</h2>
+                <div class="result-confidence">{prob_good_pct:.1f}% Prediction Probability</div>
+                <div class="result-meta-details">Model: Logistic Regression • Class: Good (1)</div>
                 <p class="result-desc">
-                    Model Logistic Regression memprediksi wine ini memenuhi standar <b>Good Quality (Skor Sensori ≥ 7)</b> dengan karakteristik unggul.
+                    Wine ini diklasifikasikan sebagai <b>Good Quality</b> berdasarkan karakteristik fisikokimia yang dimasukkan. Profil senyawa memenuhi standar mutu superior (Skor Sensori ≥ 7).
                 </p>
             </div>
             """, unsafe_allow_html=True)
         else:
             st.markdown(f"""
             <div class="result-card-notgood">
-                <div class="result-badge">PREDICTED QUALITY</div>
-                <h2 class="result-title">NOT GOOD QUALITY (STANDAR)</h2>
-                <div class="result-confidence">{prob_notgood_pct:.1f}% Confidence (Good: {prob_good_pct:.1f}%)</div>
+                <div class="result-badge">{prod_status} • {prod_cat}</div>
+                <h3 class="result-product-name">🍷 {prod_name.upper()}</h3>
+                <div style="font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 4px;">QUALITY ASSESSMENT</div>
+                <h2 class="result-title">NOT GOOD QUALITY</h2>
+                <div class="result-confidence">{prob_notgood_pct:.1f}% Prediction Probability (Good: {prob_good_pct:.1f}%)</div>
+                <div class="result-meta-details">Model: Logistic Regression • Class: Not Good (0)</div>
                 <p class="result-desc">
-                    Model Logistic Regression memprediksi wine ini tergolong ke dalam kategori <b>Not Good Quality (Skor Sensori &lt; 7)</b> dengan profil mutu meja/standar.
+                    Model mengklasifikasikan wine ini sebagai <b>Not Good Quality</b> berdasarkan karakteristik fisikokimia yang dimasukkan. Profil senyawa tergolong ke dalam mutu meja atau standar komersial (Skor Sensori &lt; 7).
                 </p>
             </div>
             """, unsafe_allow_html=True)
@@ -387,7 +466,7 @@ elif menu == "✦ Predict Quality":
         with r_col1:
             st.plotly_chart(plot_prediction_gauge(result["prob_good"]), use_container_width=True)
         with r_col2:
-            st.plotly_chart(plot_sample_radar(form_inputs, feature_stats, feature_names), use_container_width=True)
+            st.plotly_chart(plot_sample_radar(inputs, feature_stats, feature_names), use_container_width=True)
     else:
         # Empty State Card
         st.markdown("""
@@ -395,7 +474,7 @@ elif menu == "✦ Predict Quality":
             <div class="empty-state-icon">🍷</div>
             <div class="empty-state-title">Ready to analyze your wine?</div>
             <p class="empty-state-desc">
-                Masukkan karakteristik fisikokimia wine pada formulir di atas, lalu klik <b>"🍷 Analyze Wine"</b> untuk mendapatkan hasil prediksi kualitas dan rincian probabilitas model.
+                Pilih salah satu <b>Produk Contoh (Dummy)</b> atau gunakan mode <b>Input Manual</b> di atas, lalu klik <b>"🍷 Analyze Wine"</b> untuk mendapatkan hasil evaluasi mutu dari model Logistic Regression.
             </p>
         </div>
         """, unsafe_allow_html=True)

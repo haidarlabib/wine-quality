@@ -8,6 +8,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.data_loader import load_clean_dataset, validate_dataframe
+from utils.product_data import DUMMY_WINE_PRODUCTS
 from utils.model_utils import load_model_pipeline, load_model_metadata, predict_single, predict_batch
 
 def test_metadata():
@@ -19,26 +20,34 @@ def test_metadata():
     assert meta["metrics"]["roc_auc"] > 0.80
     print("[OK] Metadata test passed.")
 
-def test_pipeline():
-    print("Testing pipeline inference...")
-    pipeline = load_model_pipeline()
+def test_dummy_products():
+    print("Testing all 9 dummy wine products inference...")
     meta = load_model_metadata()
     feature_names = meta["feature_names"]
     
-    # Test typical good sample
-    sample_good = {
-        "fixed acidity": 6.8, "volatile acidity": 0.20, "citric acid": 0.36,
-        "residual sugar": 6.5, "chlorides": 0.035, "free sulfur dioxide": 35.0,
-        "total sulfur dioxide": 125.0, "density": 0.9912, "pH": 3.25,
-        "sulphates": 0.55, "alcohol": 12.5
-    }
+    expected_products = [
+        "Arafainat Wine", "Lumière Blanc", "Château Aurelia", "Velvet Grape",
+        "Golden Valley", "Maison Blanc", "Sunny Vine", "Daily White", "Budget Cellar"
+    ]
     
-    res_good = predict_single(sample_good, feature_names)
-    assert res_good["prediction"] in [0, 1]
-    assert 0.0 <= res_good["prob_good"] <= 1.0
-    assert 0.0 <= res_good["prob_not_good"] <= 1.0
-    assert abs(res_good["prob_good"] + res_good["prob_not_good"] - 1.0) < 1e-5
-    print(f"[OK] Single prediction test passed (Result: {res_good['prediction_label']}, Prob Good: {res_good['prob_good']:.4f}).")
+    assert len(DUMMY_WINE_PRODUCTS) == 9
+    for prod_name in expected_products:
+        assert prod_name in DUMMY_WINE_PRODUCTS, f"Missing product: {prod_name}"
+        prod_data = DUMMY_WINE_PRODUCTS[prod_name]
+        assert prod_data["status"] == "Produk Dummy"
+        
+        # Test inference
+        res = predict_single(prod_data["features"], feature_names)
+        assert res["prediction"] in [0, 1]
+        assert 0.0 <= res["prob_good"] <= 1.0
+        assert 0.0 <= res["prob_not_good"] <= 1.0
+        assert abs(res["prob_good"] + res["prob_not_good"] - 1.0) < 1e-5
+        
+        # Safe ASCII print for Windows console
+        safe_name = prod_name.encode('ascii', 'replace').decode('ascii')
+        print(f"  -> {safe_name}: Pred={res['prediction_label']} ({res['prob_good']*100:.1f}% Good)")
+        
+    print("[OK] All 9 dummy wine products inference tests passed.")
 
 def test_batch():
     print("Testing batch prediction...")
@@ -79,7 +88,7 @@ def test_validation():
 
 if __name__ == "__main__":
     test_metadata()
-    test_pipeline()
+    test_dummy_products()
     test_batch()
     test_validation()
-    print("\nALL INFERENCE AND VALIDATION TESTS PASSED SUCCESSFULLY!")
+    print("\nALL INFERENCE AND PRODUCT VALIDATION TESTS PASSED SUCCESSFULLY!")
