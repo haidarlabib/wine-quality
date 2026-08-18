@@ -1,6 +1,6 @@
 /* WineSense - Modern Wine Analytics Dashboard Stylesheet */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --wine-primary: #722F37;
@@ -34,7 +34,7 @@ html, body, [class*="css"] {
     box-shadow: 0 10px 25px rgba(74, 21, 29, 0.15);
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
 .hero-container::after {
@@ -49,7 +49,7 @@ html, body, [class*="css"] {
 
 .hero-title {
     font-family: 'Cinzel', serif;
-    font-size: 2.3rem;
+    font-size: 2.4rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     margin: 0;
@@ -57,7 +57,7 @@ html, body, [class*="css"] {
 }
 
 .hero-subtitle {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 400;
     color: #EBDAD0;
     margin-top: 8px;
@@ -66,12 +66,12 @@ html, body, [class*="css"] {
 
 .hero-tag {
     display: inline-block;
-    background: rgba(212, 175, 55, 0.2);
-    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.22);
+    border: 1px solid rgba(212, 175, 55, 0.55);
     color: #F8E7B9;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -83,22 +83,27 @@ html, body, [class*="css"] {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 20px;
+    padding: 22px 18px;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(114, 47, 55, 0.08);
+    box-shadow: 0 8px 20px rgba(114, 47, 55, 0.1);
     border-color: var(--wine-light);
 }
 
 .kpi-value {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.1rem;
+    font-weight: 800;
     color: var(--wine-dark);
     line-height: 1.2;
     margin: 6px 0;
@@ -106,49 +111,49 @@ html, body, [class*="css"] {
 }
 
 .kpi-label {
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
 }
 
 .kpi-sub {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: var(--wine-accent);
     margin-top: 4px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* Section Header & Cards */
+/* Section Header & Content Cards */
 .section-header {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .section-title {
     font-family: 'Cinzel', serif;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: var(--wine-dark);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .section-desc {
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .content-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
 }
 
 /* Prediction Result Cards */
@@ -156,10 +161,10 @@ html, body, [class*="css"] {
     background: linear-gradient(135deg, #184A2C 0%, #2E7D32 100%);
     color: #FFFFFF;
     border-radius: 16px;
-    padding: 28px;
+    padding: 32px;
     text-align: center;
     border: 2px solid #81C784;
-    box-shadow: 0 10px 24px rgba(46, 125, 50, 0.2);
+    box-shadow: 0 12px 28px rgba(46, 125, 50, 0.25);
     margin: 16px 0 24px 0;
 }
 
@@ -167,55 +172,55 @@ html, body, [class*="css"] {
     background: linear-gradient(135deg, #5C1D24 0%, #8C2B36 100%);
     color: #FFFFFF;
     border-radius: 16px;
-    padding: 28px;
+    padding: 32px;
     text-align: center;
     border: 2px solid #E57373;
-    box-shadow: 0 10px 24px rgba(140, 43, 54, 0.2);
+    box-shadow: 0 12px 28px rgba(140, 43, 54, 0.25);
     margin: 16px 0 24px 0;
 }
 
 .result-badge {
     display: inline-block;
-    padding: 6px 16px;
+    padding: 6px 18px;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 12px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .result-title {
     font-family: 'Cinzel', serif;
-    font-size: 2.2rem;
+    font-size: 2.3rem;
     font-weight: 700;
     margin: 0;
     letter-spacing: 0.03em;
 }
 
 .result-probability {
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-size: 1.45rem;
+    font-weight: 700;
     margin-top: 10px;
     color: #FFF9C4;
 }
 
 .result-desc {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.9);
-    margin-top: 10px;
-    max-width: 600px;
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin-top: 12px;
+    max-width: 650px;
     margin-left: auto;
     margin-right: auto;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 /* Sidebar Custom Styling */
 [data-testid="stSidebar"] {
-    background-color: #201316 !important;
-    border-right: 1px solid rgba(212, 175, 55, 0.15);
+    background-color: #1E1215 !important;
+    border-right: 1px solid rgba(212, 175, 55, 0.18);
 }
 
 [data-testid="stSidebar"] * {
@@ -224,19 +229,19 @@ html, body, [class*="css"] {
 
 .sidebar-brand {
     text-align: center;
-    padding: 16px 8px 24px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 20px;
+    padding: 18px 8px 24px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 22px;
 }
 
 .sidebar-logo {
-    font-size: 2.4rem;
+    font-size: 2.5rem;
     margin-bottom: 4px;
 }
 
 .sidebar-title {
     font-family: 'Cinzel', serif;
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     font-weight: 700;
     color: #FFF2DF !important;
     letter-spacing: 0.06em;
@@ -244,27 +249,12 @@ html, body, [class*="css"] {
 }
 
 .sidebar-subtitle {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: #C5A059 !important;
     margin-top: 4px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
-}
-
-/* Step/Timeline Badge */
-.step-badge {
-    background: var(--wine-dark);
-    color: #FFF6E9;
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-right: 10px;
 }
 
 /* Button Custom Accent */
@@ -281,14 +271,45 @@ html, body, [class*="css"] {
 
 .stButton > button:hover {
     transform: translateY(-1px) !important;
-    box-shadow: 0 6px 16px rgba(74, 21, 29, 0.3) !important;
+    box-shadow: 0 6px 18px rgba(74, 21, 29, 0.35) !important;
     background: linear-gradient(135deg, #8B2635 0%, #58111A 100%) !important;
     border-color: #D4AF37 !important;
 }
 
 /* Form Inputs Styling */
-.stNumberInput label, .stSelectbox label, .stSlider label {
+.stNumberInput label, .stSelectbox label, .stSlider label, .stMultiselect label {
     font-weight: 600 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.90rem !important;
     color: var(--text-main) !important;
+}
+
+/* Dataframe and Table Styling */
+[data-testid="stDataFrame"], .stTable {
+    width: 100% !important;
+    border-radius: 10px;
+    overflow-x: auto !important;
+}
+
+/* Footer Styling */
+.footer-container {
+    margin-top: 48px;
+    padding: 22px 16px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    background: #FAF8F5;
+    border-radius: 10px;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #722F37;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+.footer-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
 }

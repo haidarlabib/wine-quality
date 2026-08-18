@@ -74,10 +74,16 @@ Designed as an **analytical quality-control screening support tool**, WineSense 
 1. **🏠 Overview:** Hero banner, KPI cards, problem & solution statement, target biner summary.
 2. **🧪 Predict Quality:** Formulir input interaktif 11 parameter fisikokimia dengan preset sampel unggulan, visual result card (Good / Not Good), confidence gauge meter, dan radar profil kimiawi.
 3. **📂 Batch Prediction:** Unggah file CSV, validasi skema otomatis, inferensi massal, ringkasan metrik batch, preview tabel, dan tombol unduh hasil (`wine_quality_predictions.csv`). Disediakan juga template CSV contoh.
-4. **📊 Model Performance:** Metrik performa kuantitatif, interactive Confusion Matrix heatmap, dan kurva ROC-AUC interaktif dengan Plotly.
-5. **🔬 Feature Insights:** Diagram batang horizontal koefisien terstandarisasi, tabel Odds Ratio interaktif, dan kartu interpretasi enologi.
+4. **📊 Model Performance:** Metrik performa kuantitatif, Confusion Matrix resolusi tinggi dengan nilai jelas & colorbar, dan kurva ROC-AUC interaktif dengan Plotly.
+5. **🔬 Feature Insights:** Diagram batang horizontal koefisien terstandarisasi, tabel Odds Ratio interaktif yang lebar dan mudah dibaca, serta kartu interpretasi enologi.
 6. **📈 Dataset Explorer:** Tabel data interaktif dengan filter (skor kualitas, kategori target, kadar alkohol), histogram & boxplot interaktif, serta matriks korelasi Pearson.
-7. **ℹ️ About Project:** Dokumentasi 9 tahapan metodologi, spesifikasi model & dataset, referensi ilmiah, dan disclaimer operasional.
+
+---
+
+## 👤 Identitas Pengembang
+* **Nama & NIM:** haidar labib izzakif (202210715174)
+* **Program:** Data Science / Machine Learning Deployment
+* **Project:** Wine Quality Classification Based on Physicochemical Properties Using Logistic Regression
 
 ---
 
