@@ -1,13 +1,13 @@
-# 🍷 WineSense — Wine Quality Classification Dashboard
+# 🍷 Wine Quality Intelligence — Machine Learning Dashboard
 
-**Web Application & Machine Learning Deployment for White Wine Quality Classification**  
+**Interactive AI & Analytics Dashboard for White Wine Quality Classification**  
 *Powered by Logistic Regression and Streamlit*
 
 ---
 
 ## 📌 Overview
 
-**WineSense** is an interactive, portfolio-ready Machine Learning web application deployed using **Streamlit**. It transforms laboratory physicochemical measurements of Portuguese *"Vinho Verde"* white wines into actionable quality predictions using a standardized **Logistic Regression** pipeline.
+**Wine Quality Intelligence** is an interactive, portfolio-ready Machine Learning web application deployed using **Streamlit**. It transforms laboratory physicochemical measurements of Portuguese *"Vinho Verde"* white wines into actionable quality predictions using a standardized **Logistic Regression** pipeline.
 
 Designed as an **analytical quality-control screening support tool**, WineSense enables winemakers and laboratory technicians to prioritize high-potential wine batches before conducting formal, labor-intensive sensory tasting panels.
 

@@ -25,22 +25,26 @@ from utils.visualization import (
 )
 
 # -------------------------------------------------------------
-# Streamlit Page Configuration (Wide Layout)
+# 1. Page Configuration (Wide Layout)
 # -------------------------------------------------------------
 st.set_page_config(
-    page_title="WineSense — Wine Quality Classification",
+    page_title="Wine Quality Intelligence",
     page_icon="🍷",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Inject Custom CSS
+# -------------------------------------------------------------
+# 2. Inject Custom Responsive CSS
+# -------------------------------------------------------------
 css_path = os.path.join(os.path.dirname(__file__), "assets", "style.css")
 if os.path.exists(css_path):
     with open(css_path, "r", encoding="utf-8") as f:
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
-# Load metadata & data
+# -------------------------------------------------------------
+# 3. Load Model Metadata & Cached Assets
+# -------------------------------------------------------------
 try:
     metadata = load_model_metadata()
     feature_names = metadata["feature_names"]
@@ -55,37 +59,41 @@ except Exception as e:
     st.stop()
 
 # -------------------------------------------------------------
-# Sidebar Navigation (About Project Removed)
+# 4. Sidebar Navigation
 # -------------------------------------------------------------
 with st.sidebar:
     st.markdown("""
-    <div class="sidebar-brand">
-        <div class="sidebar-logo">🍷</div>
-        <div class="sidebar-title">WineSense</div>
-        <div class="sidebar-subtitle">Logistic Regression Classifier</div>
+    <div class="sidebar-header">
+        <div class="sidebar-brand-icon">🍷</div>
+        <div class="sidebar-brand-title">Wine Intelligence</div>
+        <div class="sidebar-brand-sub">Logistic Regression Classifier</div>
     </div>
     """, unsafe_allow_html=True)
     
     menu = st.radio(
-        "Navigasi Menu Utama",
+        "Navigasi Aplikasi",
         [
-            "🏠 Overview",
-            "🧪 Predict Quality",
-            "📂 Batch Prediction",
-            "📊 Model Performance",
-            "🔬 Feature Insights",
-            "📈 Dataset Explorer"
+            "▣ Overview",
+            "✦ Predict Quality",
+            "▤ Batch Prediction",
+            "◈ Model Performance",
+            "◆ Feature Insights",
+            "▦ Dataset Explorer"
         ],
-        index=0
+        index=0,
+        label_visibility="collapsed"
     )
     
-    st.markdown("---")
     st.markdown(f"""
-    <div style="font-size: 0.82rem; color: #C5A059; line-height: 1.6;">
-        <b>Dataset:</b> White Wine Quality<br>
-        <b>Model:</b> Logistic Regression<br>
-        <b>Akurasi Test:</b> {metrics['accuracy']*100:.2f}%<br>
-        <b>ROC-AUC:</b> {metrics['roc_auc']:.4f}
+    <div class="sidebar-info-card">
+        <div style="font-weight: 700; color: #FFF; margin-bottom: 6px;">📋 Model Summary</div>
+        <div>• <b>Dataset:</b> White Wine (Cortez et al.)</div>
+        <div>• <b>Model:</b> Logistic Regression</div>
+        <div>• <b>Accuracy:</b> {metrics['accuracy']*100:.2f}%</div>
+        <div>• <b>ROC-AUC:</b> {metrics['roc_auc']:.4f}</div>
+    </div>
+    <div class="sidebar-creator-badge">
+        Made by <b>Haidar Labib Izzakif</b>
     </div>
     """, unsafe_allow_html=True)
 
@@ -93,40 +101,48 @@ with st.sidebar:
 # =============================================================
 # PAGE 1: OVERVIEW
 # =============================================================
-if menu == "🏠 Overview":
+if menu == "▣ Overview":
     st.markdown("""
-    <div class="hero-container">
-        <h1 class="hero-title">WineSense</h1>
-        <p class="hero-subtitle">Sistem Klasifikasi Kualitas White Wine Berdasarkan Karakteristik Fisikokimia Menggunakan Logistic Regression</p>
-        <span class="hero-tag">Machine Learning Screening Tool • Binary Classification</span>
+    <div class="hero-box">
+        <div class="hero-eyebrow">WINE QUALITY INTELLIGENCE</div>
+        <h1 class="hero-title">Wine Quality Intelligence</h1>
+        <p class="hero-subtitle">
+            Predict wine quality using physicochemical properties. An analytical quality-control screening system powered by a standardized <b>Logistic Regression</b> pipeline.
+        </p>
+        <div class="hero-badge-group">
+            <span class="hero-badge">🔬 Binary Classification</span>
+            <span class="hero-badge">⚖️ StandardScaler Pipeline</span>
+            <span class="hero-badge">📊 Decision Support System</span>
+            <span class="hero-badge">🍇 Vinho Verde Dataset</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
     
-    # KPI Cards
+    # 4 KPI Cards
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown(f"""
         <div class="kpi-card">
-            <div class="kpi-label">Total Observasi</div>
+            <div class="kpi-label">Dataset</div>
             <div class="kpi-value">{dataset_stats['raw_rows']:,}</div>
-            <div class="kpi-sub">{dataset_stats['clean_rows']:,} baris bersih unik</div>
+            <div class="kpi-sub">{dataset_stats['clean_rows']:,} observations (clean)</div>
         </div>
         """, unsafe_allow_html=True)
         
     with col2:
         st.markdown(f"""
         <div class="kpi-card">
-            <div class="kpi-label">Fitur Prediktor</div>
+            <div class="kpi-label">Features</div>
             <div class="kpi-value">{dataset_stats['features_count']}</div>
-            <div class="kpi-sub">Variabel Uji Fisikokimia</div>
+            <div class="kpi-sub">Physicochemical Variables</div>
         </div>
         """, unsafe_allow_html=True)
         
     with col3:
         st.markdown(f"""
         <div class="kpi-card">
-            <div class="kpi-label">Model Algoritma</div>
-            <div class="kpi-value" style="font-size: 1.45rem; padding: 6px 0;">Logistic Reg.</div>
+            <div class="kpi-label">Model</div>
+            <div class="kpi-value" style="font-size: 1.45rem; padding: 4px 0;">Logistic Reg.</div>
             <div class="kpi-sub">StandardScaler Pipeline</div>
         </div>
         """, unsafe_allow_html=True)
@@ -134,45 +150,45 @@ if menu == "🏠 Overview":
     with col4:
         st.markdown(f"""
         <div class="kpi-card">
-            <div class="kpi-label">ROC-AUC Score</div>
+            <div class="kpi-label">ROC-AUC</div>
             <div class="kpi-value">{metrics['roc_auc']:.4f}</div>
-            <div class="kpi-sub">Akurasi: {metrics['accuracy']*100:.2f}%</div>
+            <div class="kpi-sub">Accuracy: {metrics['accuracy']*100:.2f}%</div>
         </div>
         """, unsafe_allow_html=True)
         
     st.markdown("<br>", unsafe_allow_html=True)
     
-    # Story & Business Problem
+    # Business Problem & Target Formulation
     col_left, col_right = st.columns([3, 2])
     
     with col_left:
         st.markdown("""
-        <div class="content-card">
-            <h3 class="section-title">🎯 Latar Belakang & Motivasi Bisnis</h3>
+        <div class="custom-card">
+            <h3 class="section-title">🎯 Latar Belakang & Motivasi Analitik</h3>
             <p class="section-desc">
-                Dalam industri pembuatan wine (*winemaking*), penilaian sensori oleh sommelier atau panel ahli rasa memerlukan biaya tinggi, bersifat subjektif, dan memiliki batas kapasitas sampel harian. Pertanyaan inti dalam beverage analytics adalah:
+                Penilaian sensori mutu wine oleh panel ahli sommelier membutuhkan biaya besar, waktu yang lama, dan memiliki batas kapasitas sampel. Pertanyaan analitik utama dalam industri <i>winemaking</i> adalah:
             </p>
-            <blockquote style="border-left: 3px solid #722F37; padding-left: 12px; color: #4A151D; font-weight: 600; font-style: italic;">
-                "Apakah parameter fisikokimia laboratorium dapat digunakan untuk memprediksi apakah suatu batch wine memiliki kualitas baik (Good Quality) atau tidak (Not Good Quality)?"
+            <blockquote style="border-left: 3px solid #5B1A2B; padding-left: 14px; margin: 14px 0; color: #380E1A; font-weight: 600; font-style: italic;">
+                "Dapatkah uji laboratorium fisikokimia digunakan untuk menapis dan memprediksi apakah suatu batch wine tergolong kualitas unggul (Good Quality) atau standar (Not Good)?"
             </blockquote>
             <p class="section-desc">
-                <b>WineSense</b> mengimplementasikan model <b>Logistic Regression</b> sebagai alat bantu penapisan awal (*early batch screening*). Sistem ini membantu kilang anggur memprioritaskan batch unggulan sebelum uji sensori formal, menghemat waktu serta menstandarkan parameter mutu produksi.
+                <b>Wine Intelligence</b> memanfaatkan model <b>Logistic Regression</b> sebagai alat penapisan awal (*early batch screening*). Kilang anggur dapat memprioritaskan batch wine dengan probabilitas tertinggi sebelum uji organoleptik formal dilakukan.
             </p>
         </div>
         """, unsafe_allow_html=True)
         
     with col_right:
         st.markdown(f"""
-        <div class="content-card">
-            <h3 class="section-title">🏷️ Formulasi Target Klasifikasi</h3>
-            <p class="section-desc">Skor sensori asli (skala 3–9) ditransformasikan menjadi target biner:</p>
-            <div style="background: #FDF9F5; border: 1px solid #E8DFD8; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
-                <div style="color: #2E7D32; font-weight: 700; font-size: 1rem;">✅ Good Quality (1): Skor Quality ≥ 7</div>
-                <div style="font-size: 0.88rem; color: #555; margin-top: 4px;">Wine kualitas superior ({dataset_stats['good_count']:,} sampel / {dataset_stats['good_pct']:.1f}%)</div>
+        <div class="custom-card">
+            <h3 class="section-title">🏷️ Formulasi Target Kualitas</h3>
+            <p class="section-desc">Skor sensori asli (skala 3–9) dikonversi menjadi label biner:</p>
+            <div style="background: #F4FAF5; border: 1px solid #C8E6C9; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                <div style="color: #2E7D32; font-weight: 700; font-size: 0.95rem;">✅ Good Quality (1): Skor Quality ≥ 7</div>
+                <div style="font-size: 0.85rem; color: #555; margin-top: 2px;">Wine kualitas superior ({dataset_stats['good_count']:,} sampel / {dataset_stats['good_pct']:.1f}%)</div>
             </div>
-            <div style="background: #FDF9F5; border: 1px solid #E8DFD8; border-radius: 8px; padding: 14px;">
-                <div style="color: #C62828; font-weight: 700; font-size: 1rem;">❌ Not Good Quality (0): Skor Quality &lt; 7</div>
-                <div style="font-size: 0.88rem; color: #555; margin-top: 4px;">Wine standar/umum ({dataset_stats['not_good_count']:,} sampel / {dataset_stats['not_good_pct']:.1f}%)</div>
+            <div style="background: #FAF2F4; border: 1px solid #FFCDD2; border-radius: 8px; padding: 12px;">
+                <div style="color: #C62828; font-weight: 700; font-size: 0.95rem;">❌ Not Good Quality (0): Skor Quality &lt; 7</div>
+                <div style="font-size: 0.85rem; color: #555; margin-top: 2px;">Wine mutu standar ({dataset_stats['not_good_count']:,} sampel / {dataset_stats['not_good_pct']:.1f}%)</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -181,15 +197,15 @@ if menu == "🏠 Overview":
 # =============================================================
 # PAGE 2: PREDICT QUALITY
 # =============================================================
-elif menu == "🧪 Predict Quality":
+elif menu == "✦ Predict Quality":
     st.markdown("""
     <div class="section-header">
-        <h2 class="section-title">🧪 Prediksi Kualitas Wine (Single Sample)</h2>
-        <p class="section-desc">Masukkan nilai 11 parameter fisikokimia laboratorium untuk mengestimasi probabilitas kualitas wine.</p>
+        <h2 class="section-title">✦ Wine Quality Predictor</h2>
+        <p class="section-desc">Masukkan 11 karakteristik fisikokimia wine untuk mendapatkan estimasi probabilitas dan kelas kualitas.</p>
     </div>
     """, unsafe_allow_html=True)
     
-    # Presets / Quick Sample Loader
+    # Presets
     preset_col1, preset_col2, preset_col3 = st.columns([1, 1, 2])
     
     if "input_values" not in st.session_state:
@@ -210,22 +226,27 @@ elif menu == "🧪 Predict Quality":
             st.session_state.input_values = {f: feature_stats[f]["median"] for f in feature_names}
             st.rerun()
             
-    # Input Form
+    # Form Container
     with st.form("single_prediction_form"):
-        st.markdown("<div class='content-card'>", unsafe_allow_html=True)
-        col_left, col_right = st.columns(2)
+        st.markdown("""
+        <div class="custom-card">
+            <h4 style="margin-top: 0; color: #5B1A2B; font-family: 'Cinzel', serif;">Wine Characteristics</h4>
+            <p style="font-size: 0.88rem; color: #6B6670; margin-bottom: 16px;">
+                Masukkan parameter fisikokimia wine hasil pengujian laboratorium.
+            </p>
+        """, unsafe_allow_html=True)
         
+        col_left, col_right = st.columns(2)
         form_inputs = {}
         
         with col_left:
-            st.markdown("#### 🧪 Keasaman, Gula, & Garam")
             form_inputs["fixed acidity"] = st.number_input(
                 "Fixed Acidity (g/dm³ tartaric acid)",
                 min_value=float(feature_stats["fixed acidity"]["min"]),
                 max_value=float(feature_stats["fixed acidity"]["max"]),
                 value=float(st.session_state.input_values.get("fixed acidity", 6.8)),
                 step=0.1,
-                help="Asam non-volatil utama (tartarat)."
+                help="Asam non-volatil utama (asam tartarat)."
             )
             form_inputs["citric acid"] = st.number_input(
                 "Citric Acid (g/dm³)",
@@ -233,7 +254,7 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["citric acid"]["max"]),
                 value=float(st.session_state.input_values.get("citric acid", 0.32)),
                 step=0.01,
-                help="Asam sitrat penambah kesegaran."
+                help="Asam sitrat penambah kesegaran aroma wine."
             )
             form_inputs["chlorides"] = st.number_input(
                 "Chlorides (g/dm³ NaCl)",
@@ -242,7 +263,7 @@ elif menu == "🧪 Predict Quality":
                 value=float(st.session_state.input_values.get("chlorides", 0.043)),
                 step=0.001,
                 format="%.3f",
-                help="Kandungan garam dalam wine."
+                help="Kandungan garam klorida dalam wine."
             )
             form_inputs["total sulfur dioxide"] = st.number_input(
                 "Total Sulfur Dioxide (mg/dm³)",
@@ -250,15 +271,15 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["total sulfur dioxide"]["max"]),
                 value=float(st.session_state.input_values.get("total sulfur dioxide", 134.0)),
                 step=1.0,
-                help="Total SO2 bebas dan terikat."
+                help="Total SO2 (bebas dan terikat)."
             )
             form_inputs["pH"] = st.number_input(
-                "pH Level (Skala 0 - 14)",
+                "pH Level (0 - 14)",
                 min_value=float(feature_stats["pH"]["min"]),
                 max_value=float(feature_stats["pH"]["max"]),
                 value=float(st.session_state.input_values.get("pH", 3.18)),
                 step=0.01,
-                help="Derajat keasaman wine."
+                help="Derajat keasaman larutan wine."
             )
             form_inputs["alcohol"] = st.number_input(
                 "Alcohol (% by volume)",
@@ -266,18 +287,17 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["alcohol"]["max"]),
                 value=float(st.session_state.input_values.get("alcohol", 10.4)),
                 step=0.1,
-                help="Kadar alkohol per volume."
+                help="Kadar alkohol dalam satuan persentase volume."
             )
             
         with col_right:
-            st.markdown("#### 🔬 Volatilitas, Sulfur, & Densitas")
             form_inputs["volatile acidity"] = st.number_input(
                 "Volatile Acidity (g/dm³ acetic acid)",
                 min_value=float(feature_stats["volatile acidity"]["min"]),
                 max_value=float(feature_stats["volatile acidity"]["max"]),
                 value=float(st.session_state.input_values.get("volatile acidity", 0.26)),
                 step=0.01,
-                help="Asam volatil (asam asetat) penyebab rasa cuka jika berlebih."
+                help="Asam asetat volatil yang dapat menyebabkan aroma cuka."
             )
             form_inputs["residual sugar"] = st.number_input(
                 "Residual Sugar (g/dm³)",
@@ -285,7 +305,7 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["residual sugar"]["max"]),
                 value=float(st.session_state.input_values.get("residual sugar", 5.2)),
                 step=0.1,
-                help="Gula alami sisa fermentasi."
+                help="Gula alami sisa fermentasi ragi."
             )
             form_inputs["free sulfur dioxide"] = st.number_input(
                 "Free Sulfur Dioxide (mg/dm³)",
@@ -293,7 +313,7 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["free sulfur dioxide"]["max"]),
                 value=float(st.session_state.input_values.get("free sulfur dioxide", 34.0)),
                 step=1.0,
-                help="SO2 bebas sebagai antioksidan."
+                help="Bentuk SO2 bebas aktif sebagai antioksidan."
             )
             form_inputs["density"] = st.number_input(
                 "Density (g/cm³)",
@@ -310,18 +330,18 @@ elif menu == "🧪 Predict Quality":
                 max_value=float(feature_stats["sulphates"]["max"]),
                 value=float(st.session_state.input_values.get("sulphates", 0.47)),
                 step=0.01,
-                help="Kalium sulfat pelindung kestabilan wine."
+                help="Aditif sulfat pelindung stabilitas mikrobial."
             )
             
         st.markdown("</div>", unsafe_allow_html=True)
         
-        btn_predict = st.form_submit_button("🍷 Analisis Kualitas Wine", use_container_width=True)
+        btn_predict = st.form_submit_button("🍷 Analyze Wine", use_container_width=True)
         
+    # Result Processing
     if btn_predict:
-        with st.spinner("Menghitung estimasi probabilitas Logistic Regression..."):
+        with st.spinner("Analyzing wine physicochemical profile..."):
             result = predict_single(form_inputs, feature_names)
             
-        # Display Result Card
         is_good = (result["prediction"] == 1)
         prob_good_pct = result["prob_good"] * 100
         prob_notgood_pct = result["prob_not_good"] * 100
@@ -329,43 +349,66 @@ elif menu == "🧪 Predict Quality":
         if is_good:
             st.markdown(f"""
             <div class="result-card-good">
-                <div class="result-badge">Hasil Klasifikasi Model</div>
-                <h2 class="result-title">🌟 GOOD QUALITY WINE</h2>
-                <div class="result-probability">Probabilitas Kualitas Baik: {prob_good_pct:.1f}%</div>
+                <div class="result-badge">PREDICTED QUALITY</div>
+                <h2 class="result-title">GOOD QUALITY WINE</h2>
+                <div class="result-confidence">{prob_good_pct:.1f}% Confidence</div>
                 <p class="result-desc">
-                    Berdasarkan parameter fisikokimia yang dimasukkan, sampel wine ini diprediksi memiliki karakteristik yang memenuhi standar <b>Good Quality (Skor Sensori ≥ 7)</b>.
+                    Model Logistic Regression memprediksi wine ini memenuhi standar <b>Good Quality (Skor Sensori ≥ 7)</b> dengan karakteristik unggul.
                 </p>
             </div>
             """, unsafe_allow_html=True)
         else:
             st.markdown(f"""
             <div class="result-card-notgood">
-                <div class="result-badge">Hasil Klasifikasi Model</div>
-                <h2 class="result-title">🍇 NOT GOOD QUALITY (STANDAR)</h2>
-                <div class="result-probability">Probabilitas Kualitas Standar: {prob_notgood_pct:.1f}% (Good: {prob_good_pct:.1f}%)</div>
+                <div class="result-badge">PREDICTED QUALITY</div>
+                <h2 class="result-title">NOT GOOD QUALITY (STANDAR)</h2>
+                <div class="result-confidence">{prob_notgood_pct:.1f}% Confidence (Good: {prob_good_pct:.1f}%)</div>
                 <p class="result-desc">
-                    Sampel wine ini diprediksi tergolong ke dalam kategori <b>Not Good Quality (Skor Sensori &lt; 7)</b> dengan profil mutu meja atau komersial standar.
+                    Model Logistic Regression memprediksi wine ini tergolong ke dalam kategori <b>Not Good Quality (Skor Sensori &lt; 7)</b> dengan profil mutu meja/standar.
                 </p>
             </div>
             """, unsafe_allow_html=True)
             
+        # Probability Split Bar
+        st.markdown(f"""
+        <div class="prob-bar-container">
+            <div class="prob-bar-labels">
+                <span style="color: #2E7D32;">Good Quality: {prob_good_pct:.1f}%</span>
+                <span style="color: #C62828;">Not Good: {prob_notgood_pct:.1f}%</span>
+            </div>
+            <div class="prob-bar-track">
+                <div class="prob-bar-fill" style="width: {prob_good_pct:.1f}%;"></div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
         # Visual breakdown
-        res_col1, res_col2 = st.columns(2)
-        with res_col1:
+        r_col1, r_col2 = st.columns(2)
+        with r_col1:
             st.plotly_chart(plot_prediction_gauge(result["prob_good"]), use_container_width=True)
-            
-        with res_col2:
+        with r_col2:
             st.plotly_chart(plot_sample_radar(form_inputs, feature_stats, feature_names), use_container_width=True)
+    else:
+        # Empty State Card
+        st.markdown("""
+        <div class="empty-state-card">
+            <div class="empty-state-icon">🍷</div>
+            <div class="empty-state-title">Ready to analyze your wine?</div>
+            <p class="empty-state-desc">
+                Masukkan karakteristik fisikokimia wine pada formulir di atas, lalu klik <b>"🍷 Analyze Wine"</b> untuk mendapatkan hasil prediksi kualitas dan rincian probabilitas model.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # =============================================================
 # PAGE 3: BATCH PREDICTION
 # =============================================================
-elif menu == "📂 Batch Prediction":
+elif menu == "▤ Batch Prediction":
     st.markdown("""
     <div class="section-header">
-        <h2 class="section-title">📂 Prediksi Kualitas Massal (Batch Prediction)</h2>
-        <p class="section-desc">Unggah file CSV berisi kumpulan observasi wine untuk melakukan penapisan kualitas secara otomatis.</p>
+        <h2 class="section-title">▤ Batch Prediction</h2>
+        <p class="section-desc">Unggah file dataset CSV untuk melakukan penapisan kualitas wine secara massal.</p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -374,7 +417,7 @@ elif menu == "📂 Batch Prediction":
     if os.path.exists(sample_csv_path):
         with open(sample_csv_path, "rb") as f:
             st.download_button(
-                label="📥 Unduh Template / File Contoh Batch (CSV)",
+                label="📥 Unduh Template Contoh Batch (CSV)",
                 data=f,
                 file_name="sample_wine_batch.csv",
                 mime="text/csv"
@@ -383,9 +426,9 @@ elif menu == "📂 Batch Prediction":
     st.markdown("<br>", unsafe_allow_html=True)
     
     uploaded_file = st.file_uploader(
-        "Pilih file CSV data wine:",
+        "Upload CSV dengan kolom fitur fisikokimia yang sesuai:",
         type=["csv"],
-        help="Pastikan file CSV memuat 11 kolom fitur fisikokimia yang sesuai."
+        help="Format file CSV harus memiliki 11 kolom fitur fisikokimia model."
     )
     
     if uploaded_file is not None:
@@ -399,17 +442,17 @@ elif menu == "📂 Batch Prediction":
                 uploaded_file.seek(0)
                 df_user = pd.read_csv(uploaded_file, sep=';')
                 
-            st.markdown(f"**Data terbaca:** `{len(df_user):,}` baris dan `{len(df_user.columns)}` kolom.")
+            st.info(f"📊 **File Terbaca:** `{len(df_user):,}` baris data dan `{len(df_user.columns)}` kolom.")
             
-            # Validation
+            # Validate
             is_valid, err_msg, df_clean = validate_dataframe(df_user, feature_names)
             
             if not is_valid:
-                st.error(f"❌ Validasi Gagal: {err_msg}")
+                st.error(f"❌ Validasi Skema Gagal: {err_msg}")
             else:
-                st.success("✅ Validasi Skema Berhasil: Seluruh 11 kolom fisikokimia valid dan siap diproses.")
+                st.success("✅ Validasi Berhasil: Seluruh 11 kolom fisikokimia lengkap dan valid.")
                 
-                with st.spinner("Memproses prediksi batch..."):
+                with st.spinner("Menghitung prediksi batch..."):
                     df_predictions = predict_batch(df_clean, feature_names)
                     
                 total_batch = len(df_predictions)
@@ -417,24 +460,24 @@ elif menu == "📂 Batch Prediction":
                 not_good_batch = total_batch - good_batch
                 avg_confidence = float(df_predictions["confidence_pct"].mean())
                 
-                # Batch KPI Cards
+                # Summary Cards
                 b_col1, b_col2, b_col3, b_col4 = st.columns(4)
                 with b_col1:
-                    st.metric("Total Sampel Diproses", f"{total_batch:,}")
+                    st.metric("Total Predictions", f"{total_batch:,}")
                 with b_col2:
-                    st.metric("Diprediksi Good", f"{good_batch} ({good_batch/total_batch*100:.1f}%)")
+                    st.metric("Good Quality", f"{good_batch} ({good_batch/total_batch*100:.1f}%)")
                 with b_col3:
-                    st.metric("Diprediksi Not Good", f"{not_good_batch} ({not_good_batch/total_batch*100:.1f}%)")
+                    st.metric("Not Good", f"{not_good_batch} ({not_good_batch/total_batch*100:.1f}%)")
                 with b_col4:
-                    st.metric("Rata-rata Keyakinan", f"{avg_confidence:.1f}%")
+                    st.metric("Avg Confidence", f"{avg_confidence:.1f}%")
                     
-                st.markdown("### 📋 Tabel Hasil Prediksi Batch")
-                st.dataframe(df_predictions, use_container_width=True, height=400)
+                st.markdown("### 📋 Prediction Results")
+                st.dataframe(df_predictions, use_container_width=True, height=380)
                 
-                # CSV Download Button
+                # Download Result
                 csv_bytes = df_predictions.to_csv(index=False).encode('utf-8')
                 st.download_button(
-                    label="📥 Unduh Hasil Prediksi (wine_quality_predictions.csv)",
+                    label="📥 Download Results (wine_quality_predictions.csv)",
                     data=csv_bytes,
                     file_name="wine_quality_predictions.csv",
                     mime="text/csv"
@@ -446,15 +489,15 @@ elif menu == "📂 Batch Prediction":
 # =============================================================
 # PAGE 4: MODEL PERFORMANCE
 # =============================================================
-elif menu == "📊 Model Performance":
+elif menu == "◈ Model Performance":
     st.markdown("""
     <div class="section-header">
-        <h2 class="section-title">📊 Evaluasi Kinerja Model Logistic Regression</h2>
-        <p class="section-desc">Evaluasi kuantitatif pada 793 observasi data testing (20% split) yang belum pernah dilihat model saat pelatihan.</p>
+        <h2 class="section-title">◈ Model Performance & Evaluation</h2>
+        <p class="section-desc">Evaluasi kuantitatif model Logistic Regression pada 793 observasi data testing (20% split) yang belum pernah dilihat saat pelatihan.</p>
     </div>
     """, unsafe_allow_html=True)
     
-    # 5 KPI Cards
+    # 5 KPI Metric Cards
     p1, p2, p3, p4, p5 = st.columns(5)
     with p1:
         st.markdown(f"""
@@ -499,18 +542,18 @@ elif menu == "📊 Model Performance":
         
     st.markdown("<br>", unsafe_allow_html=True)
     
-    # Charts: High-Clarity Confusion Matrix & ROC Curve
+    # Confusion Matrix & ROC Curve Side by Side
     c_left, c_right = st.columns(2)
     with c_left:
         st.plotly_chart(plot_confusion_matrix(cm_data), use_container_width=True)
         st.markdown(f"""
-        <div style="font-size: 0.88rem; color: #444; line-height: 1.6; padding: 12px 16px; background: #FFFFFF; border-radius: 10px; border: 1px solid #E8DFD8; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
-            <b>Analisis Komponen Confusion Matrix:</b>
+        <div class="custom-card" style="margin-top: 10px; font-size: 0.88rem; line-height: 1.6;">
+            <b>Rincian Komponen Evaluasi:</b>
             <ul style="margin-bottom: 0; padding-left: 18px;">
-                <li><b>True Negative (TN = {cm_data['tn']}):</b> 94.6% wine standar dikenali dengan tepat (spesifisitas tinggi).</li>
-                <li><b>False Positive (FP = {cm_data['fp']}):</b> Hanya 34 sampel false alarm.</li>
-                <li><b>False Negative (FN = {cm_data['fn']}):</b> 105 wine Good terlewat karena threshold default 0.5 pada data <i>imbalanced</i>.</li>
-                <li><b>True Positive (TP = {cm_data['tp']}):</b> 60 wine Good terdeteksi akurat.</li>
+                <li><b>True Negative (TN = {cm_data['tn']}):</b> 94.6% wine standar diklasifikasikan dengan benar (spesifisitas tinggi).</li>
+                <li><b>False Positive (FP = {cm_data['fp']}):</b> Tingkat false alarm sangat rendah (hanya 34 sampel).</li>
+                <li><b>False Negative (FN = {cm_data['fn']}):</b> 105 sampel Good terlewat akibat threshold 0.5 pada data imbalanced.</li>
+                <li><b>True Positive (TP = {cm_data['tp']}):</b> 60 sampel Good berkualitas superior berhasil terdeteksi akurat.</li>
             </ul>
         </div>
         """, unsafe_allow_html=True)
@@ -518,10 +561,10 @@ elif menu == "📊 Model Performance":
     with c_right:
         st.plotly_chart(plot_roc_curve(roc_data, metrics['roc_auc']), use_container_width=True)
         st.markdown(f"""
-        <div style="font-size: 0.88rem; color: #444; line-height: 1.6; padding: 12px 16px; background: #FFFFFF; border-radius: 10px; border: 1px solid #E8DFD8; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
+        <div class="custom-card" style="margin-top: 10px; font-size: 0.88rem; line-height: 1.6;">
             <b>Interpretasi Receiver Operating Characteristic (ROC):</b>
             <p style="margin-bottom: 0;">
-                Skor <b>ROC-AUC sebesar {metrics['roc_auc']:.4f}</b> membuktikan bahwa model Logistic Regression memiliki kapasitas pemeringkatan probabilitas yang kuat dan konsisten dalam membedakan wine berkualitas superior dari wine biasa.
+                Kurva ROC mengukur performa diskriminasi model pada berbagai variasi threshold. Nilai <b>ROC-AUC {metrics['roc_auc']:.4f}</b> membuktikan kapasitas pemeringkatan probabilitas Logistic Regression sangat handal untuk penapisan mutu wine.
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -530,26 +573,26 @@ elif menu == "📊 Model Performance":
 # =============================================================
 # PAGE 5: FEATURE INSIGHTS
 # =============================================================
-elif menu == "🔬 Feature Insights":
+elif menu == "◆ Feature Insights":
     st.markdown("""
     <div class="section-header">
-        <h2 class="section-title">🔬 Analisis Koefisien & Odds Ratio</h2>
-        <p class="section-desc">Memahami faktor fisikokimia yang paling berasosiasi secara statistik dengan kualitas wine.</p>
+        <h2 class="section-title">◆ Feature Insights & Model Interpretation</h2>
+        <p class="section-desc">Which features are most associated with Good Quality wine?</p>
     </div>
     """, unsafe_allow_html=True)
     
-    tab1, tab2 = st.tabs(["📊 Koefisien Model (Feature Importance)", "📈 Tabel Odds Ratio Lengkap"])
+    tab1, tab2 = st.tabs(["📊 Standardized Coefficients", "📈 Odds Ratio Table"])
     
     with tab1:
         st.plotly_chart(plot_feature_importance(coef_list), use_container_width=True)
-        st.info("💡 **Catatan:** Karena semua fitur telah distandardisasi dengan StandardScaler, koefisien merepresentasikan perubahan log-odds untuk setiap kenaikan 1 standar deviasi (1 SD) dengan asumsi fitur lainnya tetap konstan.")
+        st.info("💡 **Catatan Standardisasi:** Seluruh fitur telah ditransformasikan menggunakan StandardScaler sehingga koefisien (β) merepresentasikan perubahan relatif pada log-odds untuk setiap kenaikan 1 standar deviasi (1 SD).")
         
     with tab2:
         st.plotly_chart(plot_odds_ratios(coef_list), use_container_width=True)
         
-        # Formatted Odds Ratio Table with wide view and high clarity
+        # Odds Ratio Table with Full Width & High Legibility
         df_or_table = pd.DataFrame(coef_list)[["feature", "coefficient", "odds_ratio"]].copy()
-        df_or_table.columns = ["Fitur Fisikokimia", "Koefisien Terstandarisasi", "Odds Ratio [exp(β)]"]
+        df_or_table.columns = ["Fitur Fisikokimia", "Koefisien Terstandarisasi (β)", "Odds Ratio [exp(β)]"]
         df_or_table["Interpretasi Praktis per 1 SD"] = df_or_table["Odds Ratio [exp(β)]"].apply(
             lambda x: f"+{(x-1)*100:.1f}% odds lebih tinggi per 1 SD" if x >= 1.0 else f"-{(1-x)*100:.1f}% odds lebih rendah per 1 SD"
         )
@@ -560,28 +603,28 @@ elif menu == "🔬 Feature Insights":
     f_col1, f_col2, f_col3 = st.columns(3)
     with f_col1:
         st.markdown("""
-        <div class="content-card">
+        <div class="custom-card">
             <h4 style="color: #2E7D32; margin-top: 0;">🍯 Residual Sugar & Density</h4>
-            <p style="font-size: 0.90rem; color: #555; line-height: 1.5;">
-                Dengan mengontrol densitas, kadar <b>residual sugar</b> memiliki Odds Ratio tertinggi (<b>2.72x</b>). Sementara <b>density</b> memiliki efek negatif terkuat (<b>0.25x</b>), menunjukkan wine yang lebih ringan dengan sisa gula seimbang sangat diapresiasi.
+            <p style="font-size: 0.88rem; color: #555; line-height: 1.5;">
+                Dengan mengontrol densitas, <b>residual sugar</b> memiliki Odds Ratio tertinggi (<b>2.72x</b>). Sebaliknya, <b>density</b> memiliki efek negatif terkuat (<b>0.25x</b>), membuktikan wine yang bertekstur ringan dengan sisa gula seimbang sangat diapresiasi.
             </p>
         </div>
         """, unsafe_allow_html=True)
     with f_col2:
         st.markdown("""
-        <div class="content-card">
-            <h4 style="color: #722F37; margin-top: 0;">🍷 Alcohol & pH</h4>
-            <p style="font-size: 0.90rem; color: #555; line-height: 1.5;">
-                Kadar <b>alcohol</b> yang lebih tinggi (+60.9% odds) dan nilai <b>pH</b> yang lebih seimbang (+69.1% odds) berkorelasi positif dengan penilaian sensori wine berkualitas superior.
+        <div class="custom-card">
+            <h4 style="color: #5B1A2B; margin-top: 0;">🍷 Alcohol & pH</h4>
+            <p style="font-size: 0.88rem; color: #555; line-height: 1.5;">
+                Kadar <b>alcohol</b> yang lebih tinggi (+60.9% odds) dan nilai <b>pH</b> seimbang (+69.1% odds) berkorelasi positif kuat terhadap penilaian sensori panel sommelier.
             </p>
         </div>
         """, unsafe_allow_html=True)
     with f_col3:
         st.markdown("""
-        <div class="content-card">
+        <div class="custom-card">
             <h4 style="color: #C62828; margin-top: 0;">⚠️ Volatile Acidity & Chlorides</h4>
-            <p style="font-size: 0.90rem; color: #555; line-height: 1.5;">
-                Asam volatil (<b>volatile acidity</b>, -24.1% odds) dan kadar garam (<b>chlorides</b>, -31.5% odds) berasosiasi negatif dengan kualitas wine karena menimbulkan aroma cuka dan rasa asin.
+            <p style="font-size: 0.88rem; color: #555; line-height: 1.5;">
+                Asam volatil (<b>volatile acidity</b>, -24.1% odds) dan garam klorida (<b>chlorides</b>, -31.5% odds) berasosiasi negatif dengan kualitas karena dapat menimbulkan rasa cuka dan asin.
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -590,33 +633,46 @@ elif menu == "🔬 Feature Insights":
 # =============================================================
 # PAGE 6: DATASET EXPLORER
 # =============================================================
-elif menu == "📈 Dataset Explorer":
+elif menu == "▦ Dataset Explorer":
     st.markdown("""
     <div class="section-header">
-        <h2 class="section-title">📈 Eksplorasi Dataset White Wine</h2>
+        <h2 class="section-title">▦ Dataset Explorer</h2>
         <p class="section-desc">Eksplorasi interaktif dataset White Wine Quality (Cortez et al., 2009) yang digunakan dalam pemodelan.</p>
     </div>
     """, unsafe_allow_html=True)
     
     df_clean = load_clean_dataset()
     
-    # Filter Controls
+    # Dataset Overview Cards
+    d1, d2, d3, d4 = st.columns(4)
+    with d1:
+        st.metric("Total Rows", f"{len(df_clean):,}")
+    with d2:
+        st.metric("Total Columns", f"{len(df_clean.columns)}")
+    with d3:
+        st.metric("Good Samples", f"{(df_clean['good_quality']==1).sum():,} ({dataset_stats['good_pct']:.1f}%)")
+    with d4:
+        st.metric("Not Good Samples", f"{(df_clean['good_quality']==0).sum():,} ({dataset_stats['not_good_pct']:.1f}%)")
+        
+    st.markdown("<br>", unsafe_allow_html=True)
+    
+    # Filters
     exp_col1, exp_col2, exp_col3 = st.columns(3)
     with exp_col1:
         quality_filter = st.multiselect(
-            "Filter Kualitas Asli:",
+            "Filter Quality Score:",
             options=sorted(df_clean["quality"].unique()),
             default=sorted(df_clean["quality"].unique())
         )
     with exp_col2:
         target_filter = st.multiselect(
-            "Filter Kategori Target:",
+            "Filter Target Category:",
             options=["Good", "Not Good"],
             default=["Good", "Not Good"]
         )
     with exp_col3:
         alcohol_range = st.slider(
-            "Rentang Kadar Alkohol (%):",
+            "Alcohol Range (% vol):",
             min_value=float(df_clean["alcohol"].min()),
             max_value=float(df_clean["alcohol"].max()),
             value=(float(df_clean["alcohol"].min()), float(df_clean["alcohol"].max()))
@@ -628,11 +684,11 @@ elif menu == "📈 Dataset Explorer":
         (df_clean["alcohol"].between(alcohol_range[0], alcohol_range[1]))
     ]
     
-    st.markdown(f"**Menampilkan `{len(filtered_df):,}` dari `{len(df_clean):,}` sampel data.**")
+    st.markdown(f"**Menampilkan `{len(filtered_df):,}` dari `{len(df_clean):,}` observasi data.**")
     st.dataframe(filtered_df, use_container_width=True, height=360)
     
     # Visualizations Tabs
-    tab_dist, tab_box, tab_corr = st.tabs(["📊 Distribusi Target & Kualitas", "📦 Distribusi Fitur (Boxplot)", "🔥 Matriks Korelasi"])
+    tab_dist, tab_box, tab_corr = st.tabs(["📊 Target & Quality Distribution", "📦 Feature Distribution (Boxplot)", "🔥 Correlation Heatmap"])
     
     with tab_dist:
         d_col1, d_col2 = st.columns(2)
@@ -650,11 +706,11 @@ elif menu == "📈 Dataset Explorer":
 
 
 # =============================================================
-# FOOTER IDENTITAS PEMBUAT (MUNCUL DI SEMUA HALAMAN)
+# FOOTER (ACROSS ALL PAGES)
 # =============================================================
 st.markdown("""
-<div class="footer-container">
-    <p class="footer-text">Dibuat oleh : haidar labib izzakif 202210715174</p>
-    <p class="footer-sub">Wine Quality Classification System • Powered by Logistic Regression</p>
+<div class="app-footer">
+    <p class="footer-author">Dibuat oleh : Haidar Labib Izzakif 202210715174</p>
+    <p class="footer-meta">Wine Quality Intelligence • Logistic Regression Machine Learning System</p>
 </div>
 """, unsafe_allow_html=True)

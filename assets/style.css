@@ -1,315 +1,523 @@
-/* WineSense - Modern Wine Analytics Dashboard Stylesheet */
+/* ==========================================================================
+   WINE QUALITY INTELLIGENCE — DESIGN SYSTEM & RESPONSIVE STYLESHEET
+   Concept: Wine + AI + Data Analytics (Clean, Elegant, Responsive, Readable)
+   ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    --wine-primary: #722F37;
-    --wine-dark: #4A151D;
-    --wine-light: #9E3D48;
-    --wine-accent: #C5A059;
+    /* Color Palette */
+    --wine-primary: #5B1A2B;
+    --wine-secondary: #7A2940;
+    --wine-light: #9E3D52;
+    --wine-dark: #380E1A;
+    --wine-accent: #C9A45C;
     --wine-gold: #D4AF37;
-    --bg-warm: #FAF8F5;
+    --bg-main: #F7F4F0;
     --bg-card: #FFFFFF;
-    --bg-subtle: #F5EFEB;
-    --text-main: #201D1E;
-    --text-muted: #696566;
-    --border-subtle: #E8DFD8;
+    --bg-subtle: #F0EAE3;
+    --text-primary: #242124;
+    --text-secondary: #6B6670;
+    --text-muted: #8A848F;
+    --border-color: #E6DDD6;
+    --border-light: #F0E8E1;
     --success-green: #2E7D32;
+    --success-bg: #E8F5E9;
     --danger-red: #C62828;
+    --danger-bg: #FFEBEE;
+    --shadow-sm: 0 2px 8px rgba(56, 14, 26, 0.04);
+    --shadow-md: 0 6px 18px rgba(56, 14, 26, 0.08);
+    --shadow-lg: 0 12px 28px rgba(56, 14, 26, 0.12);
 }
 
-/* Global Font Settings */
-html, body, [class*="css"] {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--text-main);
+/* Base resets & typography */
+html, body, [class*="css"], .stApp {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--text-primary) !important;
+    background-color: var(--bg-main) !important;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* App Hero Banner */
-.hero-container {
-    background: linear-gradient(135deg, #4A151D 0%, #722F37 55%, #8B2635 100%);
-    border-radius: 16px;
-    padding: 36px 32px;
-    color: #FFFFFF;
-    margin-bottom: 28px;
-    box-shadow: 0 10px 25px rgba(74, 21, 29, 0.15);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+/* Main Container Max-Width & Padding */
+.block-container {
+    padding-top: 1.8rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1400px !important;
 }
 
-.hero-container::after {
-    content: "🍷";
-    position: absolute;
-    right: 25px;
-    bottom: -15px;
-    font-size: 130px;
-    opacity: 0.12;
-    pointer-events: none;
+/* ==========================================================================
+   SIDEBAR STYLING
+   ========================================================================== */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #2A0C14 0%, #1A070D 100%) !important;
+    border-right: 1px solid rgba(201, 164, 92, 0.2) !important;
+    padding-top: 1rem;
 }
 
-.hero-title {
-    font-family: 'Cinzel', serif;
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    margin: 0;
-    color: #FFF6E9;
+[data-testid="stSidebar"] * {
+    color: #F0E8E2 !important;
 }
 
-.hero-subtitle {
-    font-size: 1.12rem;
-    font-weight: 400;
-    color: #EBDAD0;
-    margin-top: 8px;
-    line-height: 1.5;
-}
-
-.hero-tag {
-    display: inline-block;
-    background: rgba(212, 175, 55, 0.22);
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    color: #F8E7B9;
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-top: 14px;
-}
-
-/* Metric KPI Cards */
-.kpi-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 22px 18px;
+.sidebar-header {
     text-align: center;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    height: 100%;
-    min-height: 130px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    padding: 16px 10px 20px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
 }
 
-.kpi-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(114, 47, 55, 0.1);
-    border-color: var(--wine-light);
+.sidebar-brand-icon {
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
 }
 
-.kpi-value {
-    font-size: 2.1rem;
-    font-weight: 800;
-    color: var(--wine-dark);
-    line-height: 1.2;
-    margin: 6px 0;
-    font-family: 'Cinzel', serif;
+.sidebar-brand-title {
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    color: #FFF2DF !important;
+    letter-spacing: 0.05em;
+    margin: 0;
 }
 
-.kpi-label {
-    font-size: 0.88rem;
-    font-weight: 700;
+.sidebar-brand-sub {
+    font-size: 0.76rem !important;
+    color: var(--wine-accent) !important;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-}
-
-.kpi-sub {
-    font-size: 0.82rem;
-    color: var(--wine-accent);
+    letter-spacing: 0.08em;
     margin-top: 4px;
     font-weight: 600;
 }
 
-/* Section Header & Content Cards */
-.section-header {
-    margin-bottom: 24px;
-}
-
-.section-title {
-    font-family: 'Cinzel', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--wine-dark);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.section-desc {
-    font-size: 0.98rem;
-    color: var(--text-muted);
+.sidebar-info-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 164, 92, 0.25);
+    border-radius: 10px;
+    padding: 14px 12px;
+    margin-top: 20px;
+    font-size: 0.82rem;
     line-height: 1.6;
 }
 
-.content-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 26px;
-    margin-bottom: 22px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-}
-
-/* Prediction Result Cards */
-.result-card-good {
-    background: linear-gradient(135deg, #184A2C 0%, #2E7D32 100%);
-    color: #FFFFFF;
-    border-radius: 16px;
-    padding: 32px;
+.sidebar-creator-badge {
     text-align: center;
-    border: 2px solid #81C784;
-    box-shadow: 0 12px 28px rgba(46, 125, 50, 0.25);
-    margin: 16px 0 24px 0;
+    padding-top: 14px;
+    font-size: 0.78rem;
+    color: #A99F98 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 20px;
 }
 
-.result-card-notgood {
-    background: linear-gradient(135deg, #5C1D24 0%, #8C2B36 100%);
-    color: #FFFFFF;
+/* Sidebar Radio Buttons / Navigation */
+[data-testid="stSidebar"] .stRadio > div {
+    gap: 6px;
+}
+
+[data-testid="stSidebar"] .stRadio label {
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stSidebar"] .stRadio label:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFF !important;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-box {
+    background: linear-gradient(135deg, #380E1A 0%, #5B1A2B 60%, #7A2940 100%);
+    border: 1px solid rgba(201, 164, 92, 0.35);
     border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-    border: 2px solid #E57373;
-    box-shadow: 0 12px 28px rgba(140, 43, 54, 0.25);
-    margin: 16px 0 24px 0;
+    padding: 36px 32px;
+    color: #FFFFFF !important;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
 }
 
-.result-badge {
+.hero-box::before {
+    content: "🍷";
+    position: absolute;
+    right: 25px;
+    bottom: -20px;
+    font-size: 140px;
+    opacity: 0.10;
+    pointer-events: none;
+}
+
+.hero-eyebrow {
     display: inline-block;
-    padding: 6px 18px;
+    background: rgba(201, 164, 92, 0.20);
+    border: 1px solid rgba(201, 164, 92, 0.50);
+    color: #F8E7B9 !important;
+    padding: 4px 12px;
     border-radius: 20px;
-    font-size: 0.88rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 12px;
+}
+
+.hero-title {
+    font-family: 'Cinzel', serif !important;
+    font-size: 2.3rem !important;
+    font-weight: 700 !important;
+    color: #FFF8EF !important;
+    letter-spacing: 0.03em;
+    margin: 0 0 10px 0 !important;
+    line-height: 1.25 !important;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem !important;
+    color: #EBD9D2 !important;
+    line-height: 1.6 !important;
+    max-width: 850px;
+    margin-bottom: 18px;
+}
+
+.hero-badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #F5EAE4 !important;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   KPI / METRIC CARDS
+   ========================================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 120px;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--wine-accent);
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--wine-primary);
+    line-height: 1.15;
+    margin: 2px 0;
+}
+
+.kpi-sub {
+    font-size: 0.80rem;
+    font-weight: 600;
+    color: var(--wine-accent);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   CONTENT CARDS & SECTION HEADERS
+   ========================================================================== */
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    color: var(--wine-dark) !important;
+    margin-bottom: 6px !important;
+    letter-spacing: 0.02em;
+}
+
+.section-desc {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.custom-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+}
+
+/* ==========================================================================
+   BUTTONS & FORM INPUTS
+   ========================================================================== */
+.stButton > button {
+    background: linear-gradient(135deg, #5B1A2B 0%, #7A2940 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 0.96rem !important;
+    border: 1px solid var(--wine-accent) !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
+    box-shadow: 0 4px 14px rgba(91, 26, 43, 0.22) !important;
+    transition: all 0.25s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(91, 26, 43, 0.35) !important;
+    background: linear-gradient(135deg, #7A2940 0%, #9E3D52 100%) !important;
+    border-color: #E2C275 !important;
+}
+
+.stNumberInput label, .stSelectbox label, .stSlider label, .stMultiselect label {
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   PREDICTION RESULT CARDS (EMPTY, GOOD, NOT GOOD)
+   ========================================================================== */
+.empty-state-card {
+    background: #FFFFFF;
+    border: 2px dashed var(--border-color);
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    margin: 16px 0;
+}
+
+.empty-state-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+
+.empty-state-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--wine-primary);
+    margin-bottom: 8px;
+}
+
+.empty-state-desc {
+    font-size: 0.95rem;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.result-card-good {
+    background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 60%, #388E3C 100%);
+    border: 2px solid #81C784;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(46, 125, 50, 0.25);
+    margin: 20px 0;
+}
+
+.result-card-notgood {
+    background: linear-gradient(135deg, #4A151D 0%, #6E1F2D 60%, #8C2B3A 100%);
+    border: 2px solid #E57373;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(110, 31, 45, 0.25);
+    margin: 20px 0;
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.80rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     background: rgba(255, 255, 255, 0.22);
     border: 1px solid rgba(255, 255, 255, 0.45);
+    margin-bottom: 12px;
 }
 
 .result-title {
-    font-family: 'Cinzel', serif;
-    font-size: 2.3rem;
+    font-family: 'Cinzel', serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    letter-spacing: 0.03em;
+}
+
+.result-confidence {
+    font-size: 1.35rem;
     font-weight: 700;
+    color: #FFF9C4;
+    margin: 10px 0;
+}
+
+.result-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Horizontal Probability Split Bar */
+.prob-bar-container {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.prob-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.prob-bar-track {
+    height: 18px;
+    background: #FFCDD2;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+}
+
+.prob-bar-fill {
+    height: 100%;
+    background: #2E7D32;
+    transition: width 0.6s ease;
+}
+
+/* ==========================================================================
+   TABLES & DATAFRAMES (WIDE & READABLE)
+   ========================================================================== */
+[data-testid="stDataFrame"], .stTable {
+    width: 100% !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    overflow-x: auto !important;
+}
+
+/* ==========================================================================
+   FOOTER (ACROSS ALL PAGES)
+   ========================================================================== */
+.app-footer {
+    margin-top: 50px;
+    padding: 24px 16px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-card);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.footer-author {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--wine-primary);
     margin: 0;
     letter-spacing: 0.03em;
 }
 
-.result-probability {
-    font-size: 1.45rem;
-    font-weight: 700;
-    margin-top: 10px;
-    color: #FFF9C4;
-}
-
-.result-desc {
-    font-size: 0.98rem;
-    color: rgba(255, 255, 255, 0.95);
-    margin-top: 12px;
-    max-width: 650px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-}
-
-/* Sidebar Custom Styling */
-[data-testid="stSidebar"] {
-    background-color: #1E1215 !important;
-    border-right: 1px solid rgba(212, 175, 55, 0.18);
-}
-
-[data-testid="stSidebar"] * {
-    color: #EFE6DD !important;
-}
-
-.sidebar-brand {
-    text-align: center;
-    padding: 18px 8px 24px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    margin-bottom: 22px;
-}
-
-.sidebar-logo {
-    font-size: 2.5rem;
-    margin-bottom: 4px;
-}
-
-.sidebar-title {
-    font-family: 'Cinzel', serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #FFF2DF !important;
-    letter-spacing: 0.06em;
-    margin: 0;
-}
-
-.sidebar-subtitle {
+.footer-meta {
     font-size: 0.82rem;
-    color: #C5A059 !important;
+    color: var(--text-secondary);
     margin-top: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
 }
 
-/* Button Custom Accent */
-.stButton > button {
-    background: linear-gradient(135deg, #722F37 0%, #4A151D 100%) !important;
-    color: #FFFFFF !important;
-    font-weight: 600 !important;
-    border: 1px solid #C5A059 !important;
-    border-radius: 8px !important;
-    padding: 10px 24px !important;
-    box-shadow: 0 4px 12px rgba(74, 21, 29, 0.2) !important;
-    transition: all 0.2s ease !important;
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+/* Tablet (< 992px) */
+@media (max-width: 992px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .hero-title {
+        font-size: 1.8rem !important;
+    }
 }
 
-.stButton > button:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 18px rgba(74, 21, 29, 0.35) !important;
-    background: linear-gradient(135deg, #8B2635 0%, #58111A 100%) !important;
-    border-color: #D4AF37 !important;
-}
-
-/* Form Inputs Styling */
-.stNumberInput label, .stSelectbox label, .stSlider label, .stMultiselect label {
-    font-weight: 600 !important;
-    font-size: 0.90rem !important;
-    color: var(--text-main) !important;
-}
-
-/* Dataframe and Table Styling */
-[data-testid="stDataFrame"], .stTable {
-    width: 100% !important;
-    border-radius: 10px;
-    overflow-x: auto !important;
-}
-
-/* Footer Styling */
-.footer-container {
-    margin-top: 48px;
-    padding: 22px 16px;
-    border-top: 1px solid var(--border-subtle);
-    text-align: center;
-    background: #FAF8F5;
-    border-radius: 10px;
-}
-
-.footer-text {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #722F37;
-    margin: 0;
-    letter-spacing: 0.04em;
-}
-
-.footer-sub {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-top: 4px;
+/* Mobile (< 768px) */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    .hero-box {
+        padding: 24px 18px;
+    }
+    .hero-title {
+        font-size: 1.5rem !important;
+    }
+    .hero-subtitle {
+        font-size: 0.90rem !important;
+    }
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .result-title {
+        font-size: 1.6rem !important;
+    }
+    .result-confidence {
+        font-size: 1.15rem;
+    }
 }

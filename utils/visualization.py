@@ -3,11 +3,12 @@ import plotly.graph_objects as go
 import pandas as pd
 import numpy as np
 
-# Wine theme color constants
-WINE_PRIMARY = "#722F37"
-WINE_DARK = "#4A151D"
-WINE_LIGHT = "#9E3D48"
-WINE_GOLD = "#D4AF37"
+# Wine Intelligence color tokens
+WINE_PRIMARY = "#5B1A2B"
+WINE_SECONDARY = "#7A2940"
+WINE_LIGHT = "#9E3D52"
+WINE_DARK = "#380E1A"
+WINE_GOLD = "#C9A45C"
 COLOR_GOOD = "#2E7D32"
 COLOR_NOT_GOOD = "#C62828"
 BG_CARD = "#FFFFFF"
@@ -23,21 +24,20 @@ def plot_confusion_matrix(cm_data):
         [cm_data['fn'], cm_data['tp']]
     ]
     
-    # Custom HTML formatting with large numbers and clear class descriptions
+    # Custom cell text annotations with high contrast and explicit definitions
     text_labels = [
-        [f"<span style='font-size: 26px; font-weight: 800;'>{cm_data['tn']}</span><br><span style='font-size: 13px; font-weight: 600;'>True Negative (TN)<br>Aktual: Not Good → Prediksi: Not Good</span>",
-         f"<span style='font-size: 26px; font-weight: 800;'>{cm_data['fp']}</span><br><span style='font-size: 13px; font-weight: 600;'>False Positive (FP)<br>Aktual: Not Good → Prediksi: Good</span>"],
-        [f"<span style='font-size: 26px; font-weight: 800;'>{cm_data['fn']}</span><br><span style='font-size: 13px; font-weight: 600;'>False Negative (FN)<br>Aktual: Good → Prediksi: Not Good</span>",
-         f"<span style='font-size: 26px; font-weight: 800;'>{cm_data['tp']}</span><br><span style='font-size: 13px; font-weight: 600;'>True Positive (TP)<br>Aktual: Good → Prediksi: Good</span>"]
+        [f"<span style='font-size: 28px; font-weight: 800;'>{cm_data['tn']}</span><br><span style='font-size: 13px; font-weight: 600;'>True Negative (TN)<br>Aktual: Not Good → Pred: Not Good</span>",
+         f"<span style='font-size: 28px; font-weight: 800;'>{cm_data['fp']}</span><br><span style='font-size: 13px; font-weight: 600;'>False Positive (FP)<br>Aktual: Not Good → Pred: Good</span>"],
+        [f"<span style='font-size: 28px; font-weight: 800;'>{cm_data['fn']}</span><br><span style='font-size: 13px; font-weight: 600;'>False Negative (FN)<br>Aktual: Good → Pred: Not Good</span>",
+         f"<span style='font-size: 28px; font-weight: 800;'>{cm_data['tp']}</span><br><span style='font-size: 13px; font-weight: 600;'>True Positive (TP)<br>Aktual: Good → Pred: Good</span>"]
     ]
     
-    # Elegant, high-contrast wine-themed colorscale
     colorscale = [
-        [0.0, '#FBF5F6'],
-        [0.08, '#ECCBD0'],
-        [0.25, '#D68C98'],
-        [0.60, '#9E3D48'],
-        [1.0, '#4A151D']
+        [0.0, '#FAF2F4'],
+        [0.12, '#E8BCC4'],
+        [0.35, '#C47082'],
+        [0.70, '#7A2940'],
+        [1.0, '#380E1A']
     ]
     
     fig = go.Figure(data=go.Heatmap(
@@ -46,41 +46,43 @@ def plot_confusion_matrix(cm_data):
         y=['Actual: Not Good (0)', 'Actual: Good (1)'],
         text=text_labels,
         texttemplate="%{text}",
-        textfont={"family": "Plus Jakarta Sans", "color": "#1E1B1B"},
+        textfont={"family": "Plus Jakarta Sans", "color": "#1A070D"},
         colorscale=colorscale,
         showscale=True,
         colorbar=dict(
-            title=dict(text="<b>Jumlah Sampel</b>", font=dict(size=12, family="Plus Jakarta Sans")),
-            tickfont=dict(size=11, family="Plus Jakarta Sans"),
-            thickness=16,
-            len=0.9
+            title=dict(text="<b>Jumlah Sampel</b>", font=dict(size=12, family="Plus Jakarta Sans", color="#242124")),
+            tickfont=dict(size=11, family="Plus Jakarta Sans", color="#242124"),
+            thickness=18,
+            len=0.92,
+            outlinewidth=1,
+            outlinecolor="#E6DDD6"
         ),
         hoverongaps=False,
-        hovertemplate="<b>%{y}</b><br><b>%{x}</b><br>Jumlah: %{z} sampel<extra></extra>"
+        hovertemplate="<b>%{y}</b><br><b>%{x}</b><br>Jumlah Observasi: <b>%{z} sampel</b><extra></extra>"
     ))
     
     fig.update_layout(
         title={
-            "text": "<b>Confusion Matrix</b><br><span style='font-size: 13px; color: #666;'>Evaluasi Klasifikasi pada Data Testing (793 Sampel)</span>",
+            "text": "<b>Confusion Matrix</b><br><span style='font-size: 13px; color: #6B6670;'>Evaluasi Klasifikasi pada Data Testing (793 Sampel)</span>",
             "x": 0.5,
             "xanchor": "center",
-            "font": {"size": 18, "family": "Plus Jakarta Sans", "color": "#201D1E"}
+            "font": {"size": 18, "family": "Plus Jakarta Sans", "color": "#242124"}
         },
         xaxis=dict(
-            title=dict(text="<b>Predicted Class (Hasil Prediksi Model)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
-            tickfont=dict(size=13, family="Plus Jakarta Sans", color="#201D1E"),
+            title=dict(text="<b>Predicted Class (Hasil Prediksi Model)</b>", font=dict(size=13, family="Plus Jakarta Sans", color="#242124")),
+            tickfont=dict(size=13, family="Plus Jakarta Sans", color="#242124"),
             side="bottom"
         ),
         yaxis=dict(
-            title=dict(text="<b>Actual Class (Kelas Sebenarnya)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
-            tickfont=dict(size=13, family="Plus Jakarta Sans", color="#201D1E"),
+            title=dict(text="<b>Actual Class (Kelas Sebenarnya)</b>", font=dict(size=13, family="Plus Jakarta Sans", color="#242124")),
+            tickfont=dict(size=13, family="Plus Jakarta Sans", color="#242124"),
             autorange="reversed"
         ),
-        height=450,
-        margin=dict(l=60, r=40, t=70, b=60),
+        height=460,
+        margin=dict(l=60, r=40, t=75, b=60),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
@@ -95,7 +97,7 @@ def plot_roc_curve(roc_data, auc_score):
     fig.add_trace(go.Scatter(
         x=[0, 1], y=[0, 1],
         mode='lines',
-        line=dict(color='#888888', dash='dash', width=2),
+        line=dict(color='#9E9895', dash='dash', width=2),
         name='Random Guess (AUC = 0.5000)'
     ))
     
@@ -106,40 +108,40 @@ def plot_roc_curve(roc_data, auc_score):
         line=dict(color=WINE_PRIMARY, width=3.5),
         name=f'Logistic Regression (AUC = {auc_score:.4f})',
         fill='tozeroy',
-        fillcolor='rgba(114, 47, 55, 0.12)',
+        fillcolor='rgba(91, 26, 43, 0.10)',
         hovertemplate="FPR: %{x:.3f}<br>TPR (Recall): %{y:.3f}<extra></extra>"
     ))
     
     fig.update_layout(
         title={
-            "text": f"<b>Receiver Operating Characteristic (ROC Curve)</b><br><span style='font-size: 13px; color: #666;'>Skor ROC-AUC: <b>{auc_score:.4f}</b> (Daya Diskriminasi Tinggi)</span>",
+            "text": f"<b>Receiver Operating Characteristic (ROC Curve)</b><br><span style='font-size: 13px; color: #6B6670;'>Skor ROC-AUC: <b>{auc_score:.4f}</b> (Daya Diskriminasi Tinggi)</span>",
             "x": 0.5,
             "xanchor": "center",
-            "font": {"size": 18, "family": "Plus Jakarta Sans", "color": "#201D1E"}
+            "font": {"size": 18, "family": "Plus Jakarta Sans", "color": "#242124"}
         },
         xaxis=dict(
             title=dict(text="<b>False Positive Rate (1 - Specificity)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans"),
             range=[0, 1],
-            gridcolor='#E8DFD8'
+            gridcolor='#E6DDD6'
         ),
         yaxis=dict(
             title=dict(text="<b>True Positive Rate (Sensitivity / Recall)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans"),
             range=[0, 1.05],
-            gridcolor='#E8DFD8'
+            gridcolor='#E6DDD6'
         ),
-        height=450,
-        margin=dict(l=60, r=40, t=70, b=60),
-        legend=dict(x=0.42, y=0.15, bgcolor='rgba(255,255,255,0.95)', bordercolor='#E0D7D0', borderwidth=1, font=dict(size=12)),
+        height=460,
+        margin=dict(l=60, r=40, t=75, b=60),
+        legend=dict(x=0.40, y=0.15, bgcolor='rgba(255,255,255,0.95)', bordercolor='#E6DDD6', borderwidth=1, font=dict(size=12)),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
 def plot_feature_importance(coef_list):
-    """Plot horizontal bar chart of coefficients with high readability."""
+    """Plot horizontal bar chart of standardized coefficients."""
     df_c = pd.DataFrame(coef_list).sort_values(by='coefficient', ascending=True)
     
     colors = [COLOR_GOOD if c > 0 else WINE_PRIMARY for c in df_c['coefficient']]
@@ -148,36 +150,36 @@ def plot_feature_importance(coef_list):
         x=df_c['coefficient'],
         y=df_c['feature'],
         orientation='h',
-        marker=dict(color=colors, line=dict(color='#333333', width=0.8)),
+        marker=dict(color=colors, line=dict(color='#242124', width=0.8)),
         text=[f" <b>{c:+.4f}</b>" for c in df_c['coefficient']],
         textposition='outside',
-        textfont=dict(size=12, family="Plus Jakarta Sans", color="#201D1E"),
-        hovertemplate="<b>%{y}</b><br>Koefisien: %{x:.4f}<extra></extra>"
+        textfont=dict(size=12, family="Plus Jakarta Sans", color="#242124"),
+        hovertemplate="<b>%{y}</b><br>Koefisien Terstandarisasi: <b>%{x:.4f}</b><extra></extra>"
     ))
     
-    fig.add_vline(x=0, line_width=1.5, line_color="#201D1E")
+    fig.add_vline(x=0, line_width=1.5, line_color="#242124")
     
     fig.update_layout(
         title={
-            "text": "<b>Standardized Logistic Regression Coefficients (Feature Importance)</b><br><span style='font-size: 13px; color: #666;'>Pengaruh Relatif terhadap Log-Odds Kualitas Good per 1 Standar Deviasi</span>",
+            "text": "<b>Standardized Logistic Regression Coefficients</b><br><span style='font-size: 13px; color: #6B6670;'>Pengaruh Relatif terhadap Log-Odds Kualitas Good per 1 Standar Deviasi</span>",
             "x": 0.5,
             "xanchor": "center",
-            "font": {"size": 17, "family": "Plus Jakarta Sans", "color": "#201D1E"}
+            "font": {"size": 17, "family": "Plus Jakarta Sans", "color": "#242124"}
         },
         xaxis=dict(
-            title=dict(text="<b>Besaran Koefisien Terstandarisasi</b>", font=dict(size=13, family="Plus Jakarta Sans")),
+            title=dict(text="<b>Besaran Koefisien Terstandarisasi (β)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans"),
-            gridcolor='#E8DFD8'
+            gridcolor='#E6DDD6'
         ),
         yaxis=dict(
             title=dict(text="<b>Fitur Fisikokimia</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans")
         ),
-        height=500,
-        margin=dict(l=40, r=60, t=70, b=50),
+        height=520,
+        margin=dict(l=40, r=70, t=75, b=50),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
@@ -193,38 +195,38 @@ def plot_odds_ratios(coef_list):
         x=df_or['odds_ratio'],
         y=df_or['feature'],
         orientation='h',
-        marker=dict(color=colors, line=dict(color='#333333', width=0.8)),
+        marker=dict(color=colors, line=dict(color='#242124', width=0.8)),
         text=[f" <b>{o:.2f}x</b>" for o in df_or['odds_ratio']],
         textposition='outside',
-        textfont=dict(size=12, family="Plus Jakarta Sans", color="#201D1E"),
-        hovertemplate="<b>%{y}</b><br>Odds Ratio: %{x:.4f}<extra></extra>"
+        textfont=dict(size=12, family="Plus Jakarta Sans", color="#242124"),
+        hovertemplate="<b>%{y}</b><br>Odds Ratio [exp(β)]: <b>%{x:.4f}</b><extra></extra>"
     ))
     
     fig.add_vline(x=1.0, line_dash='dash', line_color=WINE_GOLD, line_width=2.5,
                   annotation_text="<b>Baseline Netral (OR = 1.0)</b>", annotation_position="top right",
-                  annotation_font=dict(size=11, color="#4A151D", family="Plus Jakarta Sans"))
+                  annotation_font=dict(size=11, color="#380E1A", family="Plus Jakarta Sans"))
     
     fig.update_layout(
         title={
-            "text": "<b>Odds Ratio [exp(β)] per 1 Standar Deviasi</b><br><span style='font-size: 13px; color: #666;'>Nilai > 1.0 meningkatkan peluang Good; Nilai < 1.0 menurunkan peluang Good</span>",
+            "text": "<b>Odds Ratio [exp(β)] per 1 Standar Deviasi</b><br><span style='font-size: 13px; color: #6B6670;'>Nilai > 1.0 meningkatkan odds Good; Nilai < 1.0 menurunkan odds Good</span>",
             "x": 0.5,
             "xanchor": "center",
-            "font": {"size": 17, "family": "Plus Jakarta Sans", "color": "#201D1E"}
+            "font": {"size": 17, "family": "Plus Jakarta Sans", "color": "#242124"}
         },
         xaxis=dict(
             title=dict(text="<b>Odds Ratio (Perubahan Multiplikatif Odds)</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans"),
-            gridcolor='#E8DFD8'
+            gridcolor='#E6DDD6'
         ),
         yaxis=dict(
             title=dict(text="<b>Fitur Fisikokimia</b>", font=dict(size=13, family="Plus Jakarta Sans")),
             tickfont=dict(size=12, family="Plus Jakarta Sans")
         ),
-        height=500,
-        margin=dict(l=40, r=60, t=70, b=50),
+        height=520,
+        margin=dict(l=40, r=70, t=75, b=50),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
@@ -238,17 +240,17 @@ def plot_target_distribution(clean_df):
         hole=0.55,
         marker=dict(colors=[WINE_PRIMARY, COLOR_GOOD], line=dict(color='#FFFFFF', width=2.5)),
         textinfo='label+value+percent',
-        textfont=dict(size=14, family="Plus Jakarta Sans", color='#FFFFFF'),
+        textfont=dict(size=13, family="Plus Jakarta Sans", color='#FFFFFF'),
         hovertemplate="<b>%{label}</b><br>Jumlah: %{value:,} sampel<br>Persentase: %{percent}<extra></extra>"
     )])
     
     fig.update_layout(
-        title={"text": "<b>Proporsi Kelas Target Biner (3.961 Sampel Bersih)</b>", "x": 0.5, "xanchor": "center", "font": {"size": 16}},
-        height=360,
-        margin=dict(l=20, r=20, t=50, b=20),
+        title={"text": "<b>Proporsi Kelas Target Biner</b><br><span style='font-size: 12px; color: #6B6670;'>Total 3.961 Observasi Bersih Unik</span>", "x": 0.5, "xanchor": "center", "font": {"size": 16}},
+        height=380,
+        margin=dict(l=20, r=20, t=60, b=20),
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E"),
-        annotations=[dict(text="<b>Rasio ~3.8 : 1<br>(Imbalance)</b>", x=0.5, y=0.5, font_size=13, showarrow=False, font_family="Plus Jakarta Sans")]
+        font=dict(family="Plus Jakarta Sans", color="#242124"),
+        annotations=[dict(text="<b>Rasio ~3.8 : 1<br>(Imbalanced)</b>", x=0.5, y=0.5, font_size=12, showarrow=False, font_family="Plus Jakarta Sans")]
     )
     return fig
 
@@ -261,7 +263,7 @@ def plot_quality_distribution(clean_df):
     fig = go.Figure(go.Bar(
         x=[f"Skor {q}" for q in q_counts.index],
         y=q_counts.values,
-        marker=dict(color=colors, line=dict(color='#333333', width=0.8)),
+        marker=dict(color=colors, line=dict(color='#242124', width=0.8)),
         text=[f"<b>{v:,}</b><br>({v/len(clean_df)*100:.1f}%)" for v in q_counts.values],
         textposition='outside',
         textfont=dict(size=12, family="Plus Jakarta Sans"),
@@ -269,14 +271,14 @@ def plot_quality_distribution(clean_df):
     ))
     
     fig.update_layout(
-        title={"text": "<b>Distribusi Skor Sensori Kualitas Asli (Skala 3–9)</b>", "x": 0.5, "xanchor": "center", "font": {"size": 16}},
+        title={"text": "<b>Distribusi Skor Sensori Kualitas Asli</b><br><span style='font-size: 12px; color: #6B6670;'>Skala Skor 3 sampai 9</span>", "x": 0.5, "xanchor": "center", "font": {"size": 16}},
         xaxis=dict(title=dict(text="<b>Skor Kualitas Sensori Panel Ahli</b>", font=dict(size=13)), tickfont=dict(size=12)),
-        yaxis=dict(title=dict(text="<b>Jumlah Observasi</b>", font=dict(size=13)), tickfont=dict(size=12), range=[0, max(q_counts.values) * 1.2], gridcolor='#E8DFD8'),
-        height=360,
-        margin=dict(l=40, r=30, t=50, b=40),
+        yaxis=dict(title=dict(text="<b>Jumlah Observasi</b>", font=dict(size=13)), tickfont=dict(size=12), range=[0, max(q_counts.values) * 1.2], gridcolor='#E6DDD6'),
+        height=380,
+        margin=dict(l=40, r=30, t=60, b=40),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
@@ -295,13 +297,13 @@ def plot_feature_distribution(clean_df, selected_feature):
     fig.update_layout(
         title={"text": f"<b>Distribusi {selected_feature.title()} Berdasarkan Kualitas Wine</b>", "x": 0.5, "xanchor": "center", "font": {"size": 16}},
         xaxis=dict(title=dict(text="<b>Kategori Kualitas</b>", font=dict(size=13)), tickfont=dict(size=13)),
-        yaxis=dict(title=dict(text=f"<b>{selected_feature.title()}</b>", font=dict(size=13)), tickfont=dict(size=12), gridcolor='#E8DFD8'),
-        height=420,
+        yaxis=dict(title=dict(text=f"<b>{selected_feature.title()}</b>", font=dict(size=13)), tickfont=dict(size=12), gridcolor='#E6DDD6'),
+        height=440,
         margin=dict(l=40, r=30, t=60, b=40),
         plot_bgcolor='#FFFFFF',
         paper_bgcolor='rgba(0,0,0,0)',
         showlegend=False,
-        font=dict(family="Plus Jakarta Sans", color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", color="#242124")
     )
     return fig
 
@@ -322,9 +324,9 @@ def plot_correlation_heatmap(clean_df, feature_names):
     
     fig.update_layout(
         title={"text": "<b>Matriks Korelasi Pearson (Fitur Fisikokimia & Target)</b>", "x": 0.5, "xanchor": "center", "font": {"size": 17}},
-        height=580,
+        height=600,
         margin=dict(l=40, r=40, t=60, b=40),
-        font=dict(family="Plus Jakarta Sans", size=11, color="#201D1E")
+        font=dict(family="Plus Jakarta Sans", size=11, color="#242124")
     )
     return fig
 
@@ -335,17 +337,17 @@ def plot_prediction_gauge(prob_good):
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=prob_pct,
-        number={'suffix': "%", 'font': {'size': 36, 'color': '#201D1E', 'family': 'Cinzel'}},
+        number={'suffix': "%", 'font': {'size': 38, 'color': '#242124', 'family': 'Cinzel'}},
         title={'text': "<b>Probabilitas Good Quality</b>", 'font': {'size': 15, 'family': 'Plus Jakarta Sans'}},
         gauge={
-            'axis': {'range': [0, 100], 'tickwidth': 1.5, 'tickcolor': "#4A151D", 'tickfont': {'size': 11}},
-            'bar': {'color': COLOR_GOOD if prob_pct >= 50 else WINE_PRIMARY, 'thickness': 0.3},
-            'bgcolor': "#FAF8F5",
-            'borderwidth': 2,
-            'bordercolor': "#E0D7D0",
+            'axis': {'range': [0, 100], 'tickwidth': 1.5, 'tickcolor': "#380E1A", 'tickfont': {'size': 11}},
+            'bar': {'color': COLOR_GOOD if prob_pct >= 50 else WINE_PRIMARY, 'thickness': 0.35},
+            'bgcolor': "#F7F4F0",
+            'borderwidth': 1.5,
+            'bordercolor': "#E6DDD6",
             'steps': [
-                {'range': [0, 50], 'color': '#FCECEE'},
-                {'range': [50, 100], 'color': '#E4F4E6'}
+                {'range': [0, 50], 'color': '#FDECEF'},
+                {'range': [50, 100], 'color': '#E8F5E9'}
             ],
             'threshold': {
                 'line': {'color': WINE_GOLD, 'width': 3.5},
@@ -356,7 +358,7 @@ def plot_prediction_gauge(prob_good):
     ))
     
     fig.update_layout(
-        height=260,
+        height=280,
         margin=dict(l=30, r=30, t=40, b=30),
         paper_bgcolor='rgba(0,0,0,0)',
         font=dict(family="Plus Jakarta Sans")
@@ -383,7 +385,7 @@ def plot_sample_radar(input_dict, feature_stats, feature_names):
         fill='toself',
         name='Profil Sampel Anda',
         line=dict(color=WINE_GOLD, width=3),
-        fillcolor='rgba(212, 175, 55, 0.30)'
+        fillcolor='rgba(201, 164, 92, 0.35)'
     ))
     
     fig.update_layout(
@@ -391,11 +393,11 @@ def plot_sample_radar(input_dict, feature_stats, feature_names):
             radialaxis=dict(visible=False, range=[0, 1]),
             bgcolor='#FFFFFF'
         ),
-        title={"text": "<b>Radar Profil Fisikokimia Relatif (6 Parameter Kunci)</b>", "x": 0.5, "xanchor": "center", "font": {"size": 15}},
-        height=320,
+        title={"text": "<b>Radar Profil Fisikokimia (6 Parameter Kunci)</b>", "x": 0.5, "xanchor": "center", "font": {"size": 15}},
+        height=330,
         margin=dict(l=50, r=50, t=50, b=30),
         paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(family="Plus Jakarta Sans", size=12, color="#201D1E"),
+        font=dict(family="Plus Jakarta Sans", size=12, color="#242124"),
         legend=dict(orientation="h", yanchor="bottom", y=-0.15, xanchor="center", x=0.5)
     )
     return fig
