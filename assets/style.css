@@ -1,0 +1,294 @@
+/* WineSense - Modern Wine Analytics Dashboard Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --wine-primary: #722F37;
+    --wine-dark: #4A151D;
+    --wine-light: #9E3D48;
+    --wine-accent: #C5A059;
+    --wine-gold: #D4AF37;
+    --bg-warm: #FAF8F5;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F5EFEB;
+    --text-main: #201D1E;
+    --text-muted: #696566;
+    --border-subtle: #E8DFD8;
+    --success-green: #2E7D32;
+    --danger-red: #C62828;
+}
+
+/* Global Font Settings */
+html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+}
+
+/* App Hero Banner */
+.hero-container {
+    background: linear-gradient(135deg, #4A151D 0%, #722F37 55%, #8B2635 100%);
+    border-radius: 16px;
+    padding: 36px 32px;
+    color: #FFFFFF;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(74, 21, 29, 0.15);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.hero-container::after {
+    content: "🍷";
+    position: absolute;
+    right: 25px;
+    bottom: -15px;
+    font-size: 130px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 0;
+    color: #FFF6E9;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #EBDAD0;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: #F8E7B9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 14px;
+}
+
+/* Metric KPI Cards */
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(114, 47, 55, 0.08);
+    border-color: var(--wine-light);
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--wine-dark);
+    line-height: 1.2;
+    margin: 6px 0;
+    font-family: 'Cinzel', serif;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.kpi-sub {
+    font-size: 0.78rem;
+    color: var(--wine-accent);
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Section Header & Cards */
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--wine-dark);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.content-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+/* Prediction Result Cards */
+.result-card-good {
+    background: linear-gradient(135deg, #184A2C 0%, #2E7D32 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    border: 2px solid #81C784;
+    box-shadow: 0 10px 24px rgba(46, 125, 50, 0.2);
+    margin: 16px 0 24px 0;
+}
+
+.result-card-notgood {
+    background: linear-gradient(135deg, #5C1D24 0%, #8C2B36 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    border: 2px solid #E57373;
+    box-shadow: 0 10px 24px rgba(140, 43, 54, 0.2);
+    margin: 16px 0 24px 0;
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.result-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.03em;
+}
+
+.result-probability {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-top: 10px;
+    color: #FFF9C4;
+}
+
+.result-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 10px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* Sidebar Custom Styling */
+[data-testid="stSidebar"] {
+    background-color: #201316 !important;
+    border-right: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+[data-testid="stSidebar"] * {
+    color: #EFE6DD !important;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 16px 8px 24px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.sidebar-logo {
+    font-size: 2.4rem;
+    margin-bottom: 4px;
+}
+
+.sidebar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #FFF2DF !important;
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+.sidebar-subtitle {
+    font-size: 0.8rem;
+    color: #C5A059 !important;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* Step/Timeline Badge */
+.step-badge {
+    background: var(--wine-dark);
+    color: #FFF6E9;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-right: 10px;
+}
+
+/* Button Custom Accent */
+.stButton > button {
+    background: linear-gradient(135deg, #722F37 0%, #4A151D 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    border: 1px solid #C5A059 !important;
+    border-radius: 8px !important;
+    padding: 10px 24px !important;
+    box-shadow: 0 4px 12px rgba(74, 21, 29, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(74, 21, 29, 0.3) !important;
+    background: linear-gradient(135deg, #8B2635 0%, #58111A 100%) !important;
+    border-color: #D4AF37 !important;
+}
+
+/* Form Inputs Styling */
+.stNumberInput label, .stSelectbox label, .stSlider label {
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    color: var(--text-main) !important;
+}
